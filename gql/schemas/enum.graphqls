@@ -1,0 +1,19 @@
+enum SellerRoles{
+    ADMIN
+    SUPERADMIN
+    STAFF
+}
+
+enum BuyerRoles{
+    ADMIN
+    FINANCE
+    MANAGER
+    STAFF
+}
+
+enum Origin {
+    VLADMIR
+    VOODOO
+    VEMBRACE
+    TRIDENT
+}
