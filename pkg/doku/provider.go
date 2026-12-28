@@ -9,7 +9,16 @@ import (
 type Provider struct{ mockkit.Provider }
 
 func New(webhookToken string) Provider {
-	return Provider{Provider: mockkit.Provider{Name: "doku", WebhookHeader: "X-DOKU-Mock-Signature", WebhookToken: webhookToken, ReferencePrefix: "dku", CheckoutBaseURL: "https://mock-doku.local", VirtualAccountTag: "DKU"}}
+	return Provider{
+		Provider: mockkit.Provider{
+			Name:              "doku",
+			WebhookHeader:     "X-DOKU-Mock-Signature",
+			WebhookToken:      webhookToken,
+			ReferencePrefix:   "dku",
+			CheckoutBaseURL:   "https://mock-doku.local",
+			VirtualAccountTag: "DKU",
+		},
+	}
 }
 
 var _ port.Provider = Provider{}

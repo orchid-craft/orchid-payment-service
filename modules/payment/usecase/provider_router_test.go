@@ -11,12 +11,17 @@ import (
 func TestProviderRouterResolveConfiguredProvider(t *testing.T) {
 	provider := mock.Provider{}
 	router, err := NewProviderRouter(
-		map[ProviderName]port.Provider{"xendit": provider},
-		map[domain.PaymentMethod]ProviderName{domain.PaymentMethodQRIS: "xendit"},
+		map[ProviderName]port.Provider{
+			"xendit": provider,
+		},
+		map[domain.PaymentMethod]ProviderName{
+			domain.PaymentMethodQRIS: "xendit",
+		},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
+
 	name, got, err := router.Resolve(domain.PaymentMethodQRIS)
 	if err != nil {
 		t.Fatal(err)
@@ -32,7 +37,9 @@ func TestProviderRouterResolveConfiguredProvider(t *testing.T) {
 func TestProviderRouterRejectsMissingRoute(t *testing.T) {
 	_, err := NewProviderRouter(
 		map[ProviderName]port.Provider{},
-		map[domain.PaymentMethod]ProviderName{domain.PaymentMethodQRIS: "xendit"},
+		map[domain.PaymentMethod]ProviderName{
+			domain.PaymentMethodQRIS: "xendit",
+		},
 	)
 	if err == nil {
 		t.Fatal("expected missing provider registration error")

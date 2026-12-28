@@ -22,10 +22,14 @@ type ProviderRouter struct {
 	routes    map[domain.PaymentMethod]ProviderName
 }
 
-func NewProviderRouter(providers map[ProviderName]port.Provider, routes map[domain.PaymentMethod]ProviderName) (*ProviderRouter, error) {
+func NewProviderRouter(
+	providers map[ProviderName]port.Provider,
+	routes map[domain.PaymentMethod]ProviderName,
+) (*ProviderRouter, error) {
 	if len(routes) == 0 {
 		return nil, fmt.Errorf("at least one payment method route must be configured")
 	}
+
 	providerCopy := make(map[ProviderName]port.Provider, len(providers))
 	for name, provider := range providers {
 		name = ProviderName(strings.ToLower(strings.TrimSpace(string(name))))
@@ -34,6 +38,7 @@ func NewProviderRouter(providers map[ProviderName]port.Provider, routes map[doma
 		}
 		providerCopy[name] = provider
 	}
+
 	routeCopy := make(map[domain.PaymentMethod]ProviderName, len(routes))
 	for method, name := range routes {
 		if err := method.Validate(); err != nil {
@@ -41,22 +46,34 @@ func NewProviderRouter(providers map[ProviderName]port.Provider, routes map[doma
 		}
 		name = ProviderName(strings.ToLower(strings.TrimSpace(string(name))))
 		if _, ok := providerCopy[name]; !ok {
-			return nil, fmt.Errorf("payment method %s references unregistered provider %q", method, name)
+			return nil, fmt.Errorf(
+				"payment method %s references unregistered provider %q",
+				method,
+				name,
+			)
 		}
 		routeCopy[method] = name
 	}
-	return &ProviderRouter{providers: providerCopy, routes: routeCopy}, nil
+
+	return &ProviderRouter{
+		providers: providerCopy,
+		routes:    routeCopy,
+	}, nil
 }
 
-func (r *ProviderRouter) Resolve(method domain.PaymentMethod) (ProviderName, port.Provider, error) {
+func (r *ProviderRouter) Resolve(
+	method domain.PaymentMethod,
+) (ProviderName, port.Provider, error) {
 	name, ok := r.routes[method]
 	if !ok {
 		return "", nil, fmt.Errorf("no provider configured for payment method %s", method)
 	}
+
 	provider, ok := r.providers[name]
 	if !ok { // Defensive: constructor validates this invariant.
 		return "", nil, fmt.Errorf("provider %q is not registered", name)
 	}
+
 	return name, provider, nil
 }
 

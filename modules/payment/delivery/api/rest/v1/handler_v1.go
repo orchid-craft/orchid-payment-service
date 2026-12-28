@@ -23,10 +23,13 @@ func NewPaymentHandler(payments *usecase.PaymentUsecase) *paymentHandler {
 
 func (h *paymentHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var cmd usecase.CreatePaymentCommand
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&cmd); err != nil {
+	if err := json.NewDecoder(
+		http.MaxBytesReader(w, r.Body, 1<<20),
+	).Decode(&cmd); err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
+
 	result, err := h.payments.Create(r.Context(), cmd)
 	if err != nil {
 		if result != nil {
@@ -58,14 +61,26 @@ func (h *paymentHandler) Webhook(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
+
 	headers := map[string]string{}
 	for k, v := range r.Header {
 		if len(v) > 0 {
 			headers[k] = v[0]
 		}
 	}
-	provider := usecase.ProviderName(strings.ToLower(chi.URLParam(r, "provider")))
-	if err := h.payments.HandleWebhook(r.Context(), provider, port.WebhookRequest{Headers: headers, Body: body}); err != nil {
+
+	provider := usecase.ProviderName(
+		strings.ToLower(chi.URLParam(r, "provider")),
+	)
+	err = h.payments.HandleWebhook(
+		r.Context(),
+		provider,
+		port.WebhookRequest{
+			Headers: headers,
+			Body:    body,
+		},
+	)
+	if err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
@@ -79,5 +94,11 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 }
 
 func writeError(w http.ResponseWriter, status int, err error) {
-	writeJSON(w, status, map[string]string{"error": err.Error()})
+	writeJSON(
+		w,
+		status,
+		map[string]string{
+			"error": err.Error(),
+		},
+	)
 }
