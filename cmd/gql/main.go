@@ -2,9 +2,9 @@ package main
 
 import (
 	"log"
-	"orchid-starter/internal/bootstrap/container"
-	gqlServer "orchid-starter/internal/bootstrap/server/gql_server"
-	"orchid-starter/observability/sentry"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	gqlServer "github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server/gql_server"
+	"github.com/orchid-craft/orchid-payment-service/observability/sentry"
 )
 
 func main() {

@@ -3,8 +3,8 @@ package container
 import (
 	"fmt"
 
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/server"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/yudhiana/logos"

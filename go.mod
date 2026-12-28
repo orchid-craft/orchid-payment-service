@@ -1,4 +1,4 @@
-module orchid-starter
+module github.com/orchid-craft/orchid-payment-service
 
 go 1.24.5
 

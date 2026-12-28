@@ -3,10 +3,10 @@ package main
 import (
 	"log"
 
-	"orchid-starter/internal/bootstrap/container"
-	restfulServer "orchid-starter/internal/bootstrap/server/restful_server"
-	"orchid-starter/observability/prometheus"
-	"orchid-starter/observability/sentry"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	restfulServer "github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server/restful_server"
+	"github.com/orchid-craft/orchid-payment-service/observability/prometheus"
+	"github.com/orchid-craft/orchid-payment-service/observability/sentry"
 
 	_ "github.com/joho/godotenv/autoload"
 )

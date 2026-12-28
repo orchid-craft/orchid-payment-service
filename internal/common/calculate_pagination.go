@@ -3,7 +3,7 @@ package common
 import (
 	"math"
 
-	modelCommon "orchid-starter/internal/common/model"
+	modelCommon "github.com/orchid-craft/orchid-payment-service/internal/common/model"
 
 	"github.com/yudhiana/logos"
 )

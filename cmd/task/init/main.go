@@ -2,9 +2,9 @@ package initTaskApplication
 
 import (
 	"context"
-	"orchid-starter/cmd/task/init/handler/task"
-	modelInit "orchid-starter/cmd/task/init/model"
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/cmd/task/init/handler/task"
+	modelInit "github.com/orchid-craft/orchid-payment-service/cmd/task/init/model"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/urfave/cli/v3"
 )

@@ -4,7 +4,7 @@ package generated
 
 import (
 	"context"
-	"orchid-starter/gql/graph/model"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
 	"sync"
 
 	"github.com/99designs/gqlgen/graphql"

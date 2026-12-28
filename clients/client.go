@@ -1,8 +1,8 @@
 package clients
 
 import (
-	externalClient "orchid-starter/clients/external"
-	internalClient "orchid-starter/clients/internal"
+	externalClient "github.com/orchid-craft/orchid-payment-service/clients/external"
+	internalClient "github.com/orchid-craft/orchid-payment-service/clients/internal"
 )
 
 type Client struct {

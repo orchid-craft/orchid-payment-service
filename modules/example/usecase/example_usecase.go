@@ -3,11 +3,11 @@ package usecase
 import (
 	"context"
 
-	"orchid-starter/clients"
-	"orchid-starter/modules/example/delivery/event/publisher"
-	"orchid-starter/modules/example/repository"
-	modelUsecase "orchid-starter/modules/example/usecase/models"
-	openTelemetry "orchid-starter/observability/open-telemetry"
+	"github.com/orchid-craft/orchid-payment-service/clients"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/delivery/event/publisher"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/repository"
+	modelUsecase "github.com/orchid-craft/orchid-payment-service/modules/example/usecase/models"
+	openTelemetry "github.com/orchid-craft/orchid-payment-service/observability/open-telemetry"
 
 	"gorm.io/gorm"
 )

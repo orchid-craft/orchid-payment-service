@@ -2,8 +2,8 @@ package repository
 
 import (
 	"context"
-	modelDomain "orchid-starter/modules/example/domain/models"
-	openTelemetry "orchid-starter/observability/open-telemetry"
+	modelDomain "github.com/orchid-craft/orchid-payment-service/modules/example/domain/models"
+	openTelemetry "github.com/orchid-craft/orchid-payment-service/observability/open-telemetry"
 
 	"github.com/elastic/go-elasticsearch/v9"
 	"gorm.io/gorm"
@@ -32,7 +32,7 @@ func (repo *exampleRepository) GetWelcome(ctx context.Context) modelDomain.Welco
 	defer span.End()
 
 	return modelDomain.Welcome{
-		Message: "Welcome to orchid-starter...",
+		Message: "Welcome to orchid-payment-service...",
 	}
 }
 

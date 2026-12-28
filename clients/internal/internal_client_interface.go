@@ -1,6 +1,6 @@
 package internalClient
 
-import authService "orchid-starter/clients/internal/auth-service"
+import authService "github.com/orchid-craft/orchid-payment-service/clients/internal/auth-service"
 
 type InternalClientService struct {
 	// TODO : add others service

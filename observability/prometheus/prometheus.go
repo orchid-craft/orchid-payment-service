@@ -1,7 +1,7 @@
 package prometheus
 
 import (
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 
 	prometheusApplication "github.com/prometheus/client_golang/prometheus"
 )
@@ -12,7 +12,7 @@ var (
 			Name: "http_requests_total",
 			Help: "Total number of HTTP requests",
 			ConstLabels: prometheusApplication.Labels{
-				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-starter"),
+				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-payment-service"),
 			},
 		},
 		[]string{"path", "method", "status"},
@@ -24,7 +24,7 @@ var (
 			Help:    "Histogram of request durations",
 			Buckets: prometheusApplication.DefBuckets,
 			ConstLabels: prometheusApplication.Labels{
-				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-starter"),
+				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-payment-service"),
 			},
 		},
 		[]string{"path", "method"},
@@ -35,7 +35,7 @@ var (
 			Name: "http_in_progress_requests",
 			Help: "Number of HTTP requests currently being processed",
 			ConstLabels: prometheusApplication.Labels{
-				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-starter"),
+				"app_name": common.GetEnvWithDefault("APP_NAME", "orchid-payment-service"),
 			},
 		},
 	)

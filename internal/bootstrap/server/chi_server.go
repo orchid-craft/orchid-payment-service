@@ -1,7 +1,7 @@
 package server
 
 import (
-	httpUtil "orchid-starter/internal/bootstrap/server/restful_server/http_util"
+	httpUtil "github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server/restful_server/http_util"
 	"sync"
 
 	"github.com/go-chi/chi/v5"

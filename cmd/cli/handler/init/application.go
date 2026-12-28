@@ -1,10 +1,10 @@
 package InitHandler
 
 import (
-	"orchid-starter/cmd/cli/handler"
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/container"
-	"orchid-starter/modules/example/delivery/event/subscriber"
+	"github.com/orchid-craft/orchid-payment-service/cmd/cli/handler"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/delivery/event/subscriber"
 
 	"github.com/urfave/cli/v3"
 )

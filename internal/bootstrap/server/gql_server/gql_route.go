@@ -1,8 +1,8 @@
 package gqlServer
 
 import (
-	"orchid-starter/internal/bootstrap/container"
-	gqlHandler "orchid-starter/modules/example/delivery/api/gql"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	gqlHandler "github.com/orchid-craft/orchid-payment-service/modules/example/delivery/api/gql"
 
 	"github.com/go-chi/chi/v5"
 )

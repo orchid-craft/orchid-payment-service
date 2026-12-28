@@ -3,8 +3,8 @@ package subscriber
 import (
 	"context"
 	"fmt"
-	"orchid-starter/infrastructure/rabbitmq"
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/rabbitmq"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	bunker "github.com/yudhiana/bunker/errors"
 	"github.com/yudhiana/logos"

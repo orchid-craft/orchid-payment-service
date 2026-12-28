@@ -2,10 +2,10 @@ package gqlHandler
 
 import (
 	"net/http"
-	"orchid-starter/gql/graph/generated"
-	"orchid-starter/gql/graph/resolvers"
-	"orchid-starter/internal/bootstrap/container"
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/generated"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/resolvers"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 
 	"github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/playground"

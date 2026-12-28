@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"orchid-starter/config"
+	"github.com/orchid-craft/orchid-payment-service/config"
 
 	"github.com/go-redis/redismock/v9"
 	redisV9 "github.com/redis/go-redis/v9"

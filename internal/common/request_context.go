@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"orchid-starter/constants"
+	"github.com/orchid-craft/orchid-payment-service/constants"
 
-	modelCommon "orchid-starter/internal/common/model"
+	modelCommon "github.com/orchid-craft/orchid-payment-service/internal/common/model"
 )
 
 // ExtractRequestContext extracts common headers from http.Request and creates RequestContext

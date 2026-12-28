@@ -2,11 +2,11 @@ package v1
 
 import (
 	"net/http"
-	httpUtil "orchid-starter/internal/bootstrap/server/restful_server/http_util"
-	"orchid-starter/internal/common"
-	modelResponse "orchid-starter/modules/example/delivery/models/response"
-	"orchid-starter/modules/example/usecase"
-	openTelemetry "orchid-starter/observability/open-telemetry"
+	httpUtil "github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server/restful_server/http_util"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
+	modelResponse "github.com/orchid-craft/orchid-payment-service/modules/example/delivery/models/response"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/usecase"
+	openTelemetry "github.com/orchid-craft/orchid-payment-service/observability/open-telemetry"
 
 	bunker "github.com/yudhiana/bunker/errors"
 )

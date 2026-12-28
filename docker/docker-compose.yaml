@@ -84,11 +84,11 @@ services:
       args:
         USERNAME: ${GIT_USERNAME:-}
         PASSWORD: ${GIT_PASSWORD:-}
-    container_name: orchid-starter-dev
+    container_name: orchid-payment-service-dev
     ports:
       - "8080:8080"
     volumes:
-      - ../:/app/orchid-starter
+      - ../:/app/orchid-payment-service
     depends_on:
       mysql:
         condition: service_healthy

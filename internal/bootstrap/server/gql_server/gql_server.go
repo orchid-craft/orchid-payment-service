@@ -2,8 +2,8 @@ package gqlServer
 
 import (
 	"net/http"
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/yudhiana/logos"

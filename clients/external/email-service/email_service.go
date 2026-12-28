@@ -1,7 +1,7 @@
 package emailService
 
 import (
-	"orchid-starter/pkg/gomail"
+	"github.com/orchid-craft/orchid-payment-service/pkg/gomail"
 )
 
 type EmailServiceInterface interface {

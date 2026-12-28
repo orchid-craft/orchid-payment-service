@@ -1,0 +1,12 @@
+payment:
+  default_currency: IDR
+  providers:
+    xendit: { enabled: true }
+    midtrans: { enabled: true }
+    doku: { enabled: true }
+  routing:
+    QRIS: xendit
+    VA: midtrans
+    CC: doku
+    KKI: xendit
+    BPD: midtrans

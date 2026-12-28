@@ -2,7 +2,7 @@ package openTelemetry
 
 import (
 	"context"
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 	"os"
 	"sync"
 	"time"

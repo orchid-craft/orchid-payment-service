@@ -3,7 +3,7 @@ FROM golang:1.24-alpine AS builder
 ARG USERNAME
 ARG PASSWORD
 
-ENV APP_NAME=orchid-starter
+ENV APP_NAME=orchid-payment-service
 ENV ACCESS_TOKEN_USR=${USERNAME}
 ENV ACCESS_TOKEN_PWD=${PASSWORD}
 
@@ -31,4 +31,4 @@ COPY ./ /app/${APP_NAME}
 
 RUN go mod download
 
-CMD ["reflex", "-r", "\\.go$", "-s", "--", "go", "run", "/app/orchid-starter/cmd/api/main.go"]
+CMD ["reflex", "-r", "\\.go$", "-s", "--", "go", "run", "/app/orchid-payment-service/cmd/api/main.go"]

@@ -1,8 +1,8 @@
 package restfulServer
 
 import (
-	"orchid-starter/internal/bootstrap/container"
-	api "orchid-starter/modules/example/delivery/api/rest"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	api "github.com/orchid-craft/orchid-payment-service/modules/example/delivery/api/rest"
 
 	"github.com/go-chi/chi/v5"
 )

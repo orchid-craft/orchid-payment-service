@@ -3,7 +3,7 @@ package model
 import (
 	"context"
 
-	"orchid-starter/constants"
+	"github.com/orchid-craft/orchid-payment-service/constants"
 )
 
 // RequestContext contains common request metadata extracted from headers

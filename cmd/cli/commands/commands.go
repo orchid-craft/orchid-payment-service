@@ -2,8 +2,8 @@ package commands
 
 import (
 	"net/mail"
-	InitHandler "orchid-starter/cmd/cli/handler/init"
-	"orchid-starter/internal/bootstrap/container"
+	InitHandler "github.com/orchid-craft/orchid-payment-service/cmd/cli/handler/init"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/urfave/cli/v3"
 )
@@ -19,7 +19,7 @@ func NewBaseCommand(di *container.DirectInjection) *BaseCommand {
 		Usage:   "Run task by command CLI for Golang",
 		Version: "1.0.0",
 		Authors: []any{
-			mail.Address{Name: "yudhiana", Address: "yudhiana@orchid-starter.co"},
+			mail.Address{Name: "yudhiana", Address: "yudhiana@orchid-payment-service.co"},
 		},
 	}
 

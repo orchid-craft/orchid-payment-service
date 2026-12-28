@@ -1,7 +1,7 @@
 package internalClient
 
 import (
-	authService "orchid-starter/clients/internal/auth-service"
+	authService "github.com/orchid-craft/orchid-payment-service/clients/internal/auth-service"
 )
 
 func ApplyInternalClient() *InternalClientService {

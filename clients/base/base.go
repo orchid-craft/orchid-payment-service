@@ -2,8 +2,8 @@ package base
 
 import (
 	"net/http"
-	"orchid-starter/constants"
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/constants"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 
 	"github.com/go-resty/resty/v2"
 )

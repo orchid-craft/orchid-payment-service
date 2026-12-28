@@ -2,7 +2,7 @@ package repository
 
 import (
 	"context"
-	modelDomain "orchid-starter/modules/example/domain/models"
+	modelDomain "github.com/orchid-craft/orchid-payment-service/modules/example/domain/models"
 
 	"gorm.io/gorm"
 )

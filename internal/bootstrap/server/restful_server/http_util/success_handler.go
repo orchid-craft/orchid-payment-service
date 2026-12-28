@@ -3,7 +3,7 @@ package httpUtil
 import (
 	"encoding/json"
 	"net/http"
-	"orchid-starter/internal/common/model"
+	"github.com/orchid-craft/orchid-payment-service/internal/common/model"
 
 	bunker "github.com/yudhiana/bunker/errors"
 )

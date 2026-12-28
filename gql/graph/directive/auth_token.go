@@ -1,7 +1,7 @@
 package directive
 
 import (
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 )
 
 type Directive struct {

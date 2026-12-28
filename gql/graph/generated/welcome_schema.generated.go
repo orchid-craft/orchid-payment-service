@@ -6,7 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"orchid-starter/gql/graph/model"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
 	"strconv"
 	"sync/atomic"
 

@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"orchid-starter/config"
+	"github.com/orchid-craft/orchid-payment-service/config"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"

@@ -1,13 +1,13 @@
 package api
 
 import (
-	"orchid-starter/internal/bootstrap/container"
-	httpUtil "orchid-starter/internal/bootstrap/server/restful_server/http_util"
-	"orchid-starter/modules/example/repository"
-	"orchid-starter/modules/example/usecase"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	httpUtil "github.com/orchid-craft/orchid-payment-service/internal/bootstrap/server/restful_server/http_util"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/repository"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/usecase"
 
-	v1 "orchid-starter/modules/example/delivery/api/rest/v1"
-	"orchid-starter/modules/example/delivery/event/publisher"
+	v1 "github.com/orchid-craft/orchid-payment-service/modules/example/delivery/api/rest/v1"
+	"github.com/orchid-craft/orchid-payment-service/modules/example/delivery/event/publisher"
 
 	"github.com/go-chi/chi/v5"
 )

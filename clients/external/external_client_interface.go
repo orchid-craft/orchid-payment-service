@@ -1,7 +1,7 @@
 package externalClient
 
 import (
-	emailService "orchid-starter/clients/external/email-service"
+	emailService "github.com/orchid-craft/orchid-payment-service/clients/external/email-service"
 )
 
 type ExternalClientService struct {

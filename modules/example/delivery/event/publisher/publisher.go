@@ -2,7 +2,7 @@ package publisher
 
 import (
 	"context"
-	"orchid-starter/infrastructure/rabbitmq"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/rabbitmq"
 )
 
 type EventPublisher struct {

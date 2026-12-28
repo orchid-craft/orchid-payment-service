@@ -1,7 +1,7 @@
 package authService
 
 import (
-	"orchid-starter/clients/base"
+	"github.com/orchid-craft/orchid-payment-service/clients/base"
 	"os"
 	"strings"
 )

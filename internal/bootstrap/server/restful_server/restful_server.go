@@ -2,10 +2,10 @@ package restfulServer
 
 import (
 	"context"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 	"log"
 	"net/http"
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/container"
 	"os"
 	"os/signal"
 	"syscall"
@@ -42,6 +42,7 @@ func (s *Server) setupRoutes(container *container.Container) {
 	// Define all route setup functions
 	routeSetups := []RouteSetup{
 		SetupExampleRoutes, // Example routes
+		SetupPaymentRoutes, // Payment routes
 		// Add more route setups here as your application grows
 	}
 

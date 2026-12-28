@@ -7,8 +7,8 @@ package resolvers
 
 import (
 	"context"
-	"orchid-starter/gql/graph/generated"
-	"orchid-starter/gql/graph/model"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/generated"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
 )
 
 // Welcome is the resolver for the welcome field.

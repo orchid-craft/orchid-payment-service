@@ -3,7 +3,7 @@ package gomail
 import (
 	"crypto/tls"
 	"fmt"
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 	"os"
 
 	"github.com/yudhiana/logos"
@@ -27,7 +27,7 @@ func NewService() *mailer {
 	return &mailer{
 		Message:     gomailV2.NewMessage(),
 		FromAddress: common.GetEnvWithDefault("EMAIL_FROM_ADDRESS", "no-reply@mail.loc"),
-		FromName:    common.GetEnvWithDefault("EMAIL_FROM_NAME", "orchid-starter"),
+		FromName:    common.GetEnvWithDefault("EMAIL_FROM_NAME", "orchid-payment-service"),
 	}
 }
 

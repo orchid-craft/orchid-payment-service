@@ -3,7 +3,7 @@ FROM golang:1.24-alpine AS builder
 ARG USERNAME
 ARG PASSWORD
 
-ENV APP_NAME=orchid-starter
+ENV APP_NAME=orchid-payment-service
 ENV ACCESS_TOKEN_USR=${USERNAME}
 ENV ACCESS_TOKEN_PWD=${PASSWORD}
 
@@ -41,7 +41,7 @@ RUN git config \
 
 # make a small image #
 FROM alpine:latest
-ENV APP_NAME=orchid-starter
+ENV APP_NAME=orchid-payment-service
 
 USER appuser
 

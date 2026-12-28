@@ -5,7 +5,7 @@ package generated
 import (
 	"context"
 	"errors"
-	"orchid-starter/internal/common/model"
+	"github.com/orchid-craft/orchid-payment-service/internal/common/model"
 	"strconv"
 	"sync/atomic"
 

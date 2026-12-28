@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"orchid-starter/config"
+	"github.com/orchid-craft/orchid-payment-service/config"
 
 	"net/http"
 

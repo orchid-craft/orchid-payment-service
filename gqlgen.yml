@@ -107,7 +107,7 @@ call_argument_directives_with_null: true
 # gqlgen will search for any type names in the schema in these go packages
 # if they match it will use them, otherwise it will generate them.
 autobind:
-  - "orchid-starter/internal/common/model"
+  - "github.com/orchid-craft/orchid-payment-service/internal/common/model"
 
 # This section declares type mapping between the GraphQL and go type systems
 #
@@ -127,14 +127,14 @@ models:
       - github.com/99designs/gqlgen/graphql.Int32
   Int8:
     model:
-      - orchid-starter/gql/customscalar.Int8
+      - github.com/orchid-craft/orchid-payment-service/gql/customscalar.Int8
   Int64:
     model:
-      - orchid-starter/gql/customscalar.Int64
+      - github.com/orchid-craft/orchid-payment-service/gql/customscalar.Int64
   Float:
     model:
-      - orchid-starter/gql/customscalar.Float64
-      - orchid-starter/gql/customscalar.Float32
+      - github.com/orchid-craft/orchid-payment-service/gql/customscalar.Float64
+      - github.com/orchid-craft/orchid-payment-service/gql/customscalar.Float32
   Boolean:
     model:
       - github.com/99designs/gqlgen/graphql.Boolean

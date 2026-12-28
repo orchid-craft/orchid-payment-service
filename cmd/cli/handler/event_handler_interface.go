@@ -2,7 +2,7 @@ package handler
 
 import (
 	"context"
-	"orchid-starter/infrastructure/rabbitmq"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/rabbitmq"
 )
 
 // EventHandlerInterface defines the contract for event handlers

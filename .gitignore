@@ -1,2 +1,11 @@
 .env
-tmp
+.env.*
+!.env.example
+/tmp/
+/bin/
+/dist/
+/api
+coverage.out
+coverage.html
+*.log
+logs/

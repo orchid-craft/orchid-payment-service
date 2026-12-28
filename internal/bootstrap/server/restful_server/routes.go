@@ -1,7 +1,7 @@
 package restfulServer
 
 import (
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/go-chi/chi/v5"
 )

@@ -1,8 +1,8 @@
 package task
 
 import (
-	modelInit "orchid-starter/cmd/task/init/model"
-	"orchid-starter/internal/bootstrap/container"
+	modelInit "github.com/orchid-craft/orchid-payment-service/cmd/task/init/model"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/yudhiana/logos"
 )

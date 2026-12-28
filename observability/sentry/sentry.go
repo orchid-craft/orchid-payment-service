@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 
 	"github.com/getsentry/sentry-go"
 	"github.com/yudhiana/logos"

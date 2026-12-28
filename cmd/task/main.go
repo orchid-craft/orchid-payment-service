@@ -5,10 +5,10 @@ import (
 	"net/mail"
 	"os"
 
-	initTaskApplication "orchid-starter/cmd/task/init"
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/container"
-	"orchid-starter/observability/sentry"
+	initTaskApplication "github.com/orchid-craft/orchid-payment-service/cmd/task/init"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/observability/sentry"
 
 	"github.com/urfave/cli/v3"
 
@@ -21,7 +21,7 @@ func main() {
 		Usage:   "Run task by command CLI for Golang",
 		Version: "1.0.0",
 		Authors: []any{
-			mail.Address{Name: "yudhiana", Address: "yudhiana@orchid-starter.co"},
+			mail.Address{Name: "yudhiana", Address: "yudhiana@orchid-payment-service.co"},
 		},
 	}
 	sentry.InitSentry()

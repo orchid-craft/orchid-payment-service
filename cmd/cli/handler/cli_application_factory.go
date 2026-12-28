@@ -2,9 +2,9 @@ package handler
 
 import (
 	"context"
-	"orchid-starter/config"
-	"orchid-starter/infrastructure/rabbitmq"
-	"orchid-starter/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/rabbitmq"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
 
 	"github.com/urfave/cli/v3"
 )

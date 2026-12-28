@@ -2,7 +2,7 @@ package common
 
 import (
 	"fmt"
-	"orchid-starter/constants"
+	"github.com/orchid-craft/orchid-payment-service/constants"
 	"time"
 )
 

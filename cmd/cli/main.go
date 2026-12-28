@@ -7,10 +7,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"orchid-starter/cmd/cli/commands"
-	"orchid-starter/config"
-	"orchid-starter/internal/bootstrap/container"
-	"orchid-starter/observability/sentry"
+	"github.com/orchid-craft/orchid-payment-service/cmd/cli/commands"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/internal/bootstrap/container"
+	"github.com/orchid-craft/orchid-payment-service/observability/sentry"
 
 	_ "github.com/joho/godotenv/autoload"
 	"github.com/yudhiana/logos"

@@ -7,15 +7,15 @@ import (
 	"os"
 	"time"
 
-	"orchid-starter/clients"
-	"orchid-starter/config"
-	"orchid-starter/infrastructure/elastic"
-	"orchid-starter/infrastructure/mysql"
-	"orchid-starter/infrastructure/rabbitmq"
-	"orchid-starter/infrastructure/redis"
-	"orchid-starter/internal/common"
+	"github.com/orchid-craft/orchid-payment-service/clients"
+	"github.com/orchid-craft/orchid-payment-service/config"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/elastic"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/mysql"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/rabbitmq"
+	"github.com/orchid-craft/orchid-payment-service/infrastructure/redis"
+	"github.com/orchid-craft/orchid-payment-service/internal/common"
 
-	openTelemetry "orchid-starter/observability/open-telemetry"
+	openTelemetry "github.com/orchid-craft/orchid-payment-service/observability/open-telemetry"
 
 	"github.com/elastic/go-elasticsearch/v9"
 	redisV9 "github.com/redis/go-redis/v9"
@@ -30,6 +30,7 @@ type DirectInjection struct {
 	Client    *clients.Client
 	Publisher rabbitmq.PublisherInterface
 	Tracer    *openTelemetry.OTel
+	Payment   *PaymentDependencies
 }
 
 // NewApplicationContainer creates a new dependency injection container with proper error handling
@@ -77,9 +78,11 @@ func NewApplicationContainer(cfg *config.LocalConfig) (*DirectInjection, error) 
 
 	logger.Info("Elasticsearch connection established")
 
-	// Test connections
-	if err := testConnections(mysqlDB, redisClient, esClient); err != nil {
-		return nil, fmt.Errorf("connection test failed: %w", err)
+	// Test connections only for real backing services; mock connections have no server to ping.
+	if !common.GetBoolEnv("USE_MOCK_CONNECTION", true) {
+		if err := testConnections(mysqlDB, redisClient, esClient); err != nil {
+			return nil, fmt.Errorf("connection test failed: %w", err)
+		}
 	}
 
 	// Initialize RabbitMQ connection
@@ -89,12 +92,18 @@ func NewApplicationContainer(cfg *config.LocalConfig) (*DirectInjection, error) 
 		publisher = rabbitmq.NewPublisher(cfg.RabbitMQConfig.AmqpURI())
 	}
 
+	paymentDeps, err := NewDefaultPaymentDependencies()
+	if err != nil {
+		return nil, fmt.Errorf("failed to initialize payment dependencies: %w", err)
+	}
+
 	di := &DirectInjection{
 		MySQL:     mysqlDB,
 		ES:        esClient,
 		Redis:     redisClient,
 		Publisher: publisher,
 		Client:    clients.NewClient(),
+		Payment:   paymentDeps,
 	}
 
 	if common.GetBoolEnv("OTEL_ACTIVE", false) {
@@ -213,4 +222,8 @@ func (di *DirectInjection) GetPublisher() rabbitmq.PublisherInterface {
 
 func (di *DirectInjection) GetTracer() *openTelemetry.OTel {
 	return di.Tracer
+}
+
+func (di *DirectInjection) GetPayment() *PaymentDependencies {
+	return di.Payment
 }

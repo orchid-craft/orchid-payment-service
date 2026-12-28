@@ -9,7 +9,7 @@ type LocalConfig struct {
 	SentryDsn          string `env:"SENTRY_DSN"`
 	LogLevel           string `env:"LOG_LEVEL" envDefault:"INFO"`
 
-	AppName    string `env:"APP_NAME" envDefault:"orchid-starter"`
+	AppName    string `env:"APP_NAME" envDefault:"orchid-payment-service"`
 	AppPort    string `env:"APP_PORT" envDefault:"8080"`
 	AppHost    string `env:"APP_HOST" envDefault:"0.0.0.0"`
 	AppVersion string `env:"APP_VERSION" envDefault:"1.0.0"`

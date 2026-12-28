@@ -6,7 +6,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"orchid-starter/gql/graph/model"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
 	"sync/atomic"
 
 	"github.com/99designs/gqlgen/graphql"
