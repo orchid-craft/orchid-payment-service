@@ -10,14 +10,6 @@ import (
 
 type ProviderName string
 
-// Supported provider names.
-const (
-	ProviderXendit   ProviderName = "xendit"
-	ProviderMidtrans ProviderName = "midtrans"
-	ProviderDOKU     ProviderName = "doku"
-	ProviderMock     ProviderName = "mock"
-)
-
 type ProviderRouter struct {
 	providers map[ProviderName]port.Provider
 	routes    map[domain.PaymentMethod]ProviderName

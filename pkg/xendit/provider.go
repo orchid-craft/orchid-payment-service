@@ -14,25 +14,6 @@ import (
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/port"
 )
 
-// Provider identity.
-const (
-	providerName = "xendit"
-)
-
-// Default adapter configuration.
-const (
-	defaultCallbackToken = "local-mock-token"
-	defaultBaseURL       = "https://api.xendit.co"
-	defaultCountry       = "ID"
-	defaultMockEWallet   = channelOVO
-)
-
-// Callback token headers.
-const (
-	callbackTokenHeader = "X-Xendit-Callback-Token"
-	realCallbackHeader  = "x-callback-token"
-)
-
 type Provider struct {
 	cfg     Config
 	gateway gateway

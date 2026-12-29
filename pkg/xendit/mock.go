@@ -9,13 +9,6 @@ import (
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/domain"
 )
 
-// Mock gateway reference and payment URL configuration.
-const (
-	referencePrefix     = "xnd"
-	mockCheckoutBaseURL = "https://mock-xendit.local"
-	virtualAccountTag   = "XND"
-)
-
 type mockGateway struct {
 	cfg Config
 }
