@@ -15,19 +15,26 @@ import (
 )
 
 const (
+	// providerName is the normalized provider name used in storage and routing.
 	providerName = "xendit"
 )
 
 const (
+	// defaultCallbackToken is used by the mock gateway when no token is set.
 	defaultCallbackToken = "local-mock-token"
-	defaultBaseURL       = "https://api.xendit.co"
-	defaultCountry       = "ID"
-	defaultMockEWallet   = channelOVO
+	// defaultBaseURL is the production Xendit API base URL.
+	defaultBaseURL = "https://api.xendit.co"
+	// defaultCountry is the default ISO country code for payment sessions.
+	defaultCountry = "ID"
+	// defaultMockEWallet is the e-wallet channel required by the mock gateway.
+	defaultMockEWallet = channelOVO
 )
 
 const (
+	// callbackTokenHeader is the local mock callback token header.
 	callbackTokenHeader = "X-Xendit-Callback-Token"
-	realCallbackHeader  = "x-callback-token"
+	// realCallbackHeader is the official Xendit callback token header.
+	realCallbackHeader = "x-callback-token"
 )
 
 type Provider struct {

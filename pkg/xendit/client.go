@@ -16,42 +16,66 @@ import (
 )
 
 const (
-	sessionsPath       = "/sessions"
-	maxResponseBytes   = 1 << 20
+	// sessionsPath is the Xendit Payment Session API path.
+	sessionsPath = "/sessions"
+	// maxResponseBytes limits how much of a Xendit response body is read.
+	maxResponseBytes = 1 << 20
+	// defaultHTTPTimeout is the timeout for Xendit HTTP requests.
 	defaultHTTPTimeout = 15 * time.Second
 )
 
 const (
-	sessionTypePay         = "PAY"
+	// sessionTypePay creates a one-off payment session.
+	sessionTypePay = "PAY"
+	// sessionModePaymentLink delivers the Xendit-hosted checkout page.
 	sessionModePaymentLink = "PAYMENT_LINK"
 )
 
 const (
-	channelQRIS  = "QRIS"
+	// channelQRIS is the Xendit channel code for QRIS payments.
+	channelQRIS = "QRIS"
+	// channelCards is the Xendit channel code for card payments.
 	channelCards = "CARDS"
 )
 
 const (
-	channelBCAVirtual      = "BCA_VIRTUAL_ACCOUNT"
-	channelBNIVirtual      = "BNI_VIRTUAL_ACCOUNT"
-	channelBRIVirtual      = "BRI_VIRTUAL_ACCOUNT"
-	channelMandiriVirtual  = "MANDIRI_VIRTUAL_ACCOUNT"
-	channelPermataVirtual  = "PERMATA_VIRTUAL_ACCOUNT"
-	channelCIMBVirtual     = "CIMB_VIRTUAL_ACCOUNT"
-	channelBSIVirtual      = "BSI_VIRTUAL_ACCOUNT"
-	channelBJBVirtual      = "BJB_VIRTUAL_ACCOUNT"
-	channelBNCVirtual      = "BNC_VIRTUAL_ACCOUNT"
-	channelBSSVirtual      = "BSS_VIRTUAL_ACCOUNT"
+	// channelBCAVirtual is the BCA virtual account channel.
+	channelBCAVirtual = "BCA_VIRTUAL_ACCOUNT"
+	// channelBNIVirtual is the BNI virtual account channel.
+	channelBNIVirtual = "BNI_VIRTUAL_ACCOUNT"
+	// channelBRIVirtual is the BRI virtual account channel.
+	channelBRIVirtual = "BRI_VIRTUAL_ACCOUNT"
+	// channelMandiriVirtual is the Mandiri virtual account channel.
+	channelMandiriVirtual = "MANDIRI_VIRTUAL_ACCOUNT"
+	// channelPermataVirtual is the Permata virtual account channel.
+	channelPermataVirtual = "PERMATA_VIRTUAL_ACCOUNT"
+	// channelCIMBVirtual is the CIMB virtual account channel.
+	channelCIMBVirtual = "CIMB_VIRTUAL_ACCOUNT"
+	// channelBSIVirtual is the BSI virtual account channel.
+	channelBSIVirtual = "BSI_VIRTUAL_ACCOUNT"
+	// channelBJBVirtual is the BJB virtual account channel.
+	channelBJBVirtual = "BJB_VIRTUAL_ACCOUNT"
+	// channelBNCVirtual is the BNC virtual account channel.
+	channelBNCVirtual = "BNC_VIRTUAL_ACCOUNT"
+	// channelBSSVirtual is the BSS virtual account channel.
+	channelBSSVirtual = "BSS_VIRTUAL_ACCOUNT"
+	// channelMuamalatVirtual is the Muamalat virtual account channel.
 	channelMuamalatVirtual = "MUAMALAT_VIRTUAL_ACCOUNT"
-	channelHANAVirtual     = "HANA_VIRTUAL_ACCOUNT"
+	// channelHANAVirtual is the HANA virtual account channel.
+	channelHANAVirtual = "HANA_VIRTUAL_ACCOUNT"
 )
 
 const (
-	channelOVO       = "OVO"
-	channelDANA      = "DANA"
-	channelGoPay     = "GOPAY"
+	// channelOVO is the OVO e-wallet channel.
+	channelOVO = "OVO"
+	// channelDANA is the DANA e-wallet channel.
+	channelDANA = "DANA"
+	// channelGoPay is the GoPay e-wallet channel.
+	channelGoPay = "GOPAY"
+	// channelShopeePay is the ShopeePay e-wallet channel.
 	channelShopeePay = "SHOPEEPAY"
-	channelLinkAja   = "LINKAJA"
+	// channelLinkAja is the LinkAja e-wallet channel.
+	channelLinkAja = "LINKAJA"
 )
 
 func defaultVAChannels() []string {

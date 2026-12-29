@@ -11,10 +11,14 @@ import (
 type ProviderName string
 
 const (
-	ProviderXendit   ProviderName = "xendit"
+	// ProviderXendit identifies the Xendit payment adapter.
+	ProviderXendit ProviderName = "xendit"
+	// ProviderMidtrans identifies the Midtrans payment adapter.
 	ProviderMidtrans ProviderName = "midtrans"
-	ProviderDOKU     ProviderName = "doku"
-	ProviderMock     ProviderName = "mock"
+	// ProviderDOKU identifies the DOKU payment adapter.
+	ProviderDOKU ProviderName = "doku"
+	// ProviderMock identifies the generic mock payment adapter.
+	ProviderMock ProviderName = "mock"
 )
 
 type ProviderRouter struct {

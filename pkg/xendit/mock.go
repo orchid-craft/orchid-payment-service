@@ -10,9 +10,12 @@ import (
 )
 
 const (
-	referencePrefix     = "xnd"
+	// referencePrefix prefixes provider references produced by the mock.
+	referencePrefix = "xnd"
+	// mockCheckoutBaseURL is the base URL for mock checkout links.
 	mockCheckoutBaseURL = "https://mock-xendit.local"
-	virtualAccountTag   = "XND"
+	// virtualAccountTag prefixes generated mock virtual account numbers.
+	virtualAccountTag = "XND"
 )
 
 type mockGateway struct {

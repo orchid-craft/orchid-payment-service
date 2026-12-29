@@ -5,11 +5,17 @@ import "fmt"
 type PaymentMethod string
 
 const (
-	PaymentMethodQRIS    PaymentMethod = "QRIS"
-	PaymentMethodVA      PaymentMethod = "VA"
-	PaymentMethodCC      PaymentMethod = "CC"
-	PaymentMethodKKI     PaymentMethod = "KKI"
-	PaymentMethodBPD     PaymentMethod = "BPD"
+	// PaymentMethodQRIS is payment via QRIS QR code.
+	PaymentMethodQRIS PaymentMethod = "QRIS"
+	// PaymentMethodVA is payment via virtual account.
+	PaymentMethodVA PaymentMethod = "VA"
+	// PaymentMethodCC is payment via credit card.
+	PaymentMethodCC PaymentMethod = "CC"
+	// PaymentMethodKKI is payment via kartu kredit installment.
+	PaymentMethodKKI PaymentMethod = "KKI"
+	// PaymentMethodBPD is payment via bank pembangunan daerah.
+	PaymentMethodBPD PaymentMethod = "BPD"
+	// PaymentMethodEWallet is payment via e-wallet.
 	PaymentMethodEWallet PaymentMethod = "EWALLET"
 )
 
