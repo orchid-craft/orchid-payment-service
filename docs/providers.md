@@ -44,6 +44,7 @@ Harus memverifikasi callback sebelum mengembalikan event. Mock hanya membandingk
 | `BPD` | Diperlakukan seperti VA |
 | `CC` | Payment URL mock untuk alur kartu |
 | `KKI` | Payment URL mock untuk alur kartu |
+| `EWALLET` | Payment URL mock untuk alur e-wallet |
 
 Create menghasilkan status awal `PENDING`. Tidak ada transaksi eksternal. Inquiry tidak mengubah status; status terminal disimulasikan dengan webhook.
 

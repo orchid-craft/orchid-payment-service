@@ -48,7 +48,7 @@ go build ./...
 
 ### Provider adapters
 - create menghasilkan reference prefix benar;
-- method mapping QRIS/VA/CC;
+- method mapping QRIS/VA/CC/KKI/BPD/EWALLET;
 - inquiry menolak reference provider lain;
 - webhook menolak token salah;
 - webhook menolak provider/reference mismatch;

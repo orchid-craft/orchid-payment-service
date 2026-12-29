@@ -3,6 +3,7 @@ package mockkit_test
 import (
 	"context"
 	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -67,6 +68,27 @@ func TestProviderSpecificMockAdapters(t *testing.T) {
 			}
 			if created.QRCode == "" || created.PaymentURL == "" {
 				t.Fatal("expected mock QR and payment URL")
+			}
+
+			eWallet, err := tc.provider.CreatePayment(
+				context.Background(),
+				port.CreatePaymentRequest{
+					PaymentID: "payment-2",
+					AttemptID: "attempt-2",
+					Amount:    25000,
+					Currency:  "IDR",
+					Method:    domain.PaymentMethodEWallet,
+					ExpiresAt: time.Now().Add(time.Hour),
+				},
+			)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.HasSuffix(eWallet.PaymentURL, "/ewallet/attempt-2") {
+				t.Fatalf("unexpected e-wallet payment URL: %s", eWallet.PaymentURL)
+			}
+			if eWallet.Status != domain.AttemptStatusPending {
+				t.Fatalf("unexpected e-wallet status: %s", eWallet.Status)
 			}
 
 			body, _ := json.Marshal(domain.PaymentEvent{

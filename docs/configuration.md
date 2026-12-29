@@ -18,6 +18,7 @@ Variabel aplikasi umum (port, host, MySQL/Redis/Elasticsearch/RabbitMQ, logger) 
 | `PAYMENT_ROUTE_CC` | `doku` | Provider CC |
 | `PAYMENT_ROUTE_KKI` | `xendit` | Provider KKI |
 | `PAYMENT_ROUTE_BPD` | `midtrans` | Provider BPD |
+| `PAYMENT_ROUTE_EWALLET` | `xendit` | Provider E-Wallet |
 | `XENDIT_MOCK_WEBHOOK_TOKEN` | `xendit-local-token` | Token webhook mock Xendit |
 | `MIDTRANS_MOCK_WEBHOOK_TOKEN` | `midtrans-local-token` | Token webhook mock Midtrans |
 | `DOKU_MOCK_WEBHOOK_TOKEN` | `doku-local-token` | Token webhook mock DOKU |
@@ -35,6 +36,7 @@ export PAYMENT_ROUTE_VA=doku
 export PAYMENT_ROUTE_CC=doku
 export PAYMENT_ROUTE_KKI=doku
 export PAYMENT_ROUTE_BPD=doku
+export PAYMENT_ROUTE_EWALLET=doku
 ```
 
 Router dibuat saat startup. Restart service setelah mengubah environment; hot reload belum tersedia.
@@ -64,6 +66,7 @@ payment:
     CC: doku
     KKI: xendit
     BPD: midtrans
+    EWALLET: xendit
 ```
 
 Untuk memakai YAML saat runtime, implementasikan loader dan panggil dari bootstrap.

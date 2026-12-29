@@ -129,6 +129,7 @@ HTTP Client -> modules/payment/delivery/api/rest
 | `CC` | `doku` |
 | `KKI` | `xendit` |
 | `BPD` | `midtrans` |
+| `EWALLET` | `xendit` |
 
 Routing dapat diubah per method dengan environment variable `PAYMENT_ROUTE_<METHOD>`. Tidak ada automatic failover.
 

@@ -74,11 +74,12 @@ func LoadPaymentConfigFromEnv() PaymentConfig {
 		),
 		Providers: providers,
 		Routing: map[domain.PaymentMethod]usecase.ProviderName{
-			domain.PaymentMethodQRIS: routeFromEnv("QRIS", "xendit"),
-			domain.PaymentMethodVA:   routeFromEnv("VA", "midtrans"),
-			domain.PaymentMethodCC:   routeFromEnv("CC", "doku"),
-			domain.PaymentMethodKKI:  routeFromEnv("KKI", "xendit"),
-			domain.PaymentMethodBPD:  routeFromEnv("BPD", "midtrans"),
+			domain.PaymentMethodQRIS:    routeFromEnv("QRIS", "xendit"),
+			domain.PaymentMethodVA:      routeFromEnv("VA", "midtrans"),
+			domain.PaymentMethodCC:      routeFromEnv("CC", "doku"),
+			domain.PaymentMethodKKI:     routeFromEnv("KKI", "xendit"),
+			domain.PaymentMethodBPD:     routeFromEnv("BPD", "midtrans"),
+			domain.PaymentMethodEWallet: routeFromEnv("EWALLET", "xendit"),
 		},
 	}
 }

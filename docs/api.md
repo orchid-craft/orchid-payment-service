@@ -30,7 +30,7 @@ Field:
 - `invoice_number` (optional): nomor invoice yang diteruskan ke provider contract.
 - `amount` (required): integer positif dalam unit mata uang yang disepakati aplikasi.
 - `currency` (optional): kode tiga huruf; default `PAYMENT_DEFAULT_CURRENCY`.
-- `method` (required): `QRIS`, `VA`, `CC`, `KKI`, atau `BPD`.
+- `method` (required): `QRIS`, `VA`, `CC`, `KKI`, `BPD`, atau `EWALLET`.
 - `idempotency_key` (required): key identifikasi request create.
 - `customer` (optional): nama, email, telepon.
 - `callback_url` (optional): URL callback yang diteruskan ke provider contract.

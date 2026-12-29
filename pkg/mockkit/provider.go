@@ -82,6 +82,8 @@ func (p Provider) CreatePayment(
 		response.PaymentURL = p.CheckoutBaseURL + "/va/" + req.AttemptID
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
 		response.PaymentURL = p.CheckoutBaseURL + "/card/" + req.AttemptID
+	case domain.PaymentMethodEWallet:
+		response.PaymentURL = p.CheckoutBaseURL + "/ewallet/" + req.AttemptID
 	default:
 		return nil, fmt.Errorf("unsupported payment method %q", req.Method)
 	}
