@@ -1,7 +1,5 @@
 package domain
 
-import "fmt"
-
 type PaymentMethod string
 
 func (m PaymentMethod) Validate() error {
@@ -14,6 +12,6 @@ func (m PaymentMethod) Validate() error {
 		PaymentMethodEWallet:
 		return nil
 	default:
-		return fmt.Errorf("unsupported payment method %q", m)
+		return newUnsupportedPaymentMethodError(m)
 	}
 }

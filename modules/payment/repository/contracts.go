@@ -12,8 +12,18 @@ type PaymentStore interface {
 	GetPaymentByInvoiceID(context.Context, string) (*domain.Payment, error)
 	CreateAttempt(context.Context, *domain.PaymentAttempt) error
 	GetAttemptByID(context.Context, string) (*domain.PaymentAttempt, error)
-	GetAttemptByProviderReference(context.Context, string, string) (*domain.PaymentAttempt, error)
+	GetAttemptByProviderReference(
+		context.Context,
+		string,
+		string,
+	) (*domain.PaymentAttempt, error)
 	UpdateAttempt(context.Context, *domain.PaymentAttempt) error
 	UpdatePayment(context.Context, *domain.Payment) error
 	SaveWebhookEvent(context.Context, *domain.PaymentEvent) (bool, error)
+
+	// ListAttempts returns attempts ordered from oldest to newest.
+	ListAttempts(
+		context.Context,
+		string,
+	) ([]*domain.PaymentAttempt, error)
 }

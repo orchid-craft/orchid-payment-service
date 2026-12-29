@@ -23,9 +23,8 @@ func NewPaymentHandler(payments *usecase.PaymentUsecase) *paymentHandler {
 
 func (h *paymentHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var cmd usecase.CreatePaymentCommand
-	if err := json.NewDecoder(
-		http.MaxBytesReader(w, r.Body, 1<<20),
-	).Decode(&cmd); err != nil {
+	body := http.MaxBytesReader(w, r.Body, maxRequestBodyBytes)
+	if err := json.NewDecoder(body).Decode(&cmd); err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
@@ -56,17 +55,11 @@ func (h *paymentHandler) Get(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *paymentHandler) Webhook(w http.ResponseWriter, r *http.Request) {
-	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	bodyReader := http.MaxBytesReader(w, r.Body, maxRequestBodyBytes)
+	body, err := io.ReadAll(bodyReader)
 	if err != nil {
 		writeError(w, http.StatusBadRequest, err)
 		return
-	}
-
-	headers := map[string]string{}
-	for k, v := range r.Header {
-		if len(v) > 0 {
-			headers[k] = v[0]
-		}
 	}
 
 	provider := usecase.ProviderName(
@@ -76,7 +69,7 @@ func (h *paymentHandler) Webhook(w http.ResponseWriter, r *http.Request) {
 		r.Context(),
 		provider,
 		port.WebhookRequest{
-			Headers: headers,
+			Headers: requestHeaders(r),
 			Body:    body,
 		},
 	)
@@ -87,8 +80,18 @@ func (h *paymentHandler) Webhook(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+func requestHeaders(r *http.Request) map[string]string {
+	headers := make(map[string]string, len(r.Header))
+	for key, values := range r.Header {
+		if len(values) > 0 {
+			headers[key] = values[0]
+		}
+	}
+	return headers
+}
+
 func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set(headerContentType, contentTypeJSON)
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }
@@ -98,7 +101,7 @@ func writeError(w http.ResponseWriter, status int, err error) {
 		w,
 		status,
 		map[string]string{
-			"error": err.Error(),
+			errorResponseField: err.Error(),
 		},
 	)
 }

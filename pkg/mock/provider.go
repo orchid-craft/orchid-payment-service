@@ -2,8 +2,8 @@ package mock
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/json"
-	"fmt"
 	"strings"
 	"time"
 
@@ -18,11 +18,19 @@ type Provider struct {
 	WebhookToken string
 }
 
-func (p Provider) name() string {
-	if p.Name == "" {
-		return "mock"
+func (p Provider) providerName() string {
+	name := strings.TrimSpace(p.Name)
+	if name == "" {
+		return defaultProviderName
 	}
-	return strings.ToLower(p.Name)
+	return strings.ToLower(name)
+}
+
+func (p Provider) webhookToken() string {
+	if p.WebhookToken == "" {
+		return defaultWebhookToken
+	}
+	return p.WebhookToken
 }
 
 func (p Provider) CreatePayment(
@@ -30,16 +38,16 @@ func (p Provider) CreatePayment(
 	req port.CreatePaymentRequest,
 ) (*port.CreatePaymentResponse, error) {
 	if req.PaymentID == "" || req.AttemptID == "" || req.Amount <= 0 {
-		return nil, fmt.Errorf("invalid create payment request")
+		return nil, errInvalidCreatePaymentRequest
 	}
 
 	expiry := req.ExpiresAt
 	return &port.CreatePaymentResponse{
-		ProviderReference: p.name() + "-" + req.AttemptID,
+		ProviderReference: p.providerName() + referenceSeparator + req.AttemptID,
 		Status:            domain.AttemptStatusPending,
-		PaymentURL:        "https://mock-payment.local/pay/" + req.AttemptID,
-		QRCode:            "MOCKQR:" + req.AttemptID,
-		AccountNumber:     "MOCK-" + req.AttemptID,
+		PaymentURL:        paymentURLBase + req.AttemptID,
+		QRCode:            qrCodePrefix + req.AttemptID,
+		AccountNumber:     accountNumberPrefix + req.AttemptID,
 		ExpiresAt:         &expiry,
 	}, nil
 }
@@ -49,7 +57,7 @@ func (p Provider) GetPayment(
 	req port.GetPaymentRequest,
 ) (*port.GetPaymentResponse, error) {
 	if req.ProviderReference == "" {
-		return nil, fmt.Errorf("provider reference is required")
+		return nil, errProviderReferenceRequired
 	}
 
 	return &port.GetPaymentResponse{
@@ -62,43 +70,48 @@ func (p Provider) ParseWebhook(
 	_ context.Context,
 	req port.WebhookRequest,
 ) (*domain.PaymentEvent, error) {
-	token := p.WebhookToken
-	if token == "" {
-		token = "local-mock-token"
-	}
-	if req.Headers["X-Mock-Token"] != token {
-		return nil, fmt.Errorf("invalid mock webhook token")
+	name := p.providerName()
+	token := p.webhookToken()
+	suppliedToken := req.Headers[webhookTokenHeader]
+	if suppliedToken == "" ||
+		subtle.ConstantTimeCompare(
+			[]byte(suppliedToken),
+			[]byte(token),
+		) != 1 {
+		return nil, errInvalidWebhookToken
 	}
 
 	var event domain.PaymentEvent
 	if err := json.Unmarshal(req.Body, &event); err != nil {
-		return nil, fmt.Errorf("decode mock webhook: %w", err)
+		return nil, newDecodeWebhookError(err)
 	}
-	if event.EventID == "" || event.ProviderReference == "" {
-		return nil, fmt.Errorf("event_id and provider_reference are required")
+	if err := p.validateWebhookEvent(&event, name); err != nil {
+		return nil, err
 	}
-	if event.Provider == "" {
-		event.Provider = p.name()
-	}
-	if event.Provider != p.name() {
-		return nil, fmt.Errorf("webhook provider mismatch")
-	}
-
-	switch event.Status {
-	case domain.AttemptStatusSucceeded,
-		domain.AttemptStatusFailed,
-		domain.AttemptStatusExpired,
-		domain.AttemptStatusCancelled:
-	default:
-		return nil, fmt.Errorf("unsupported webhook status %q", event.Status)
-	}
-
 	if event.PaidAt == nil && event.Status == domain.AttemptStatusSucceeded {
 		now := time.Now().UTC()
 		event.PaidAt = &now
 	}
-
 	return &event, nil
+}
+
+func (p Provider) validateWebhookEvent(
+	event *domain.PaymentEvent,
+	name string,
+) error {
+	if event.EventID == "" || event.ProviderReference == "" {
+		return errWebhookRequiredFields
+	}
+	if event.Provider == "" {
+		event.Provider = name
+	}
+	if !strings.EqualFold(event.Provider, name) {
+		return errWebhookProviderMismatch
+	}
+	if !event.Status.IsTerminal() {
+		return newUnsupportedWebhookStatusError(string(event.Status))
+	}
+	return nil
 }
 
 var _ port.Provider = Provider{}

@@ -1,10 +1,13 @@
-// Package mockkit contains shared simulation behavior for provider-specific mock adapters.
-// It is intentionally not an implementation of any real gateway API.
+// Package mockkit contains shared simulation behavior for provider-specific
+// mock adapters. It is intentionally not an implementation of any real gateway
+// API.
 package mockkit
 
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -27,18 +30,18 @@ func (p Provider) normalizedName() string {
 	return strings.ToLower(strings.TrimSpace(p.Name))
 }
 
-func (p Provider) defaults() Provider {
+func (p Provider) withDefaults() Provider {
 	if p.WebhookHeader == "" {
-		p.WebhookHeader = "X-Mock-Token"
+		p.WebhookHeader = defaultWebhookHeader
 	}
 	if p.WebhookToken == "" {
-		p.WebhookToken = "local-mock-token"
+		p.WebhookToken = defaultWebhookToken
 	}
 	if p.ReferencePrefix == "" {
 		p.ReferencePrefix = p.normalizedName()
 	}
 	if p.CheckoutBaseURL == "" {
-		p.CheckoutBaseURL = "https://mock-payment.local/" + p.normalizedName()
+		p.CheckoutBaseURL = defaultCheckoutBaseURLPrefix + p.normalizedName()
 	}
 	if p.VirtualAccountTag == "" {
 		p.VirtualAccountTag = strings.ToUpper(p.normalizedName())
@@ -50,59 +53,85 @@ func (p Provider) CreatePayment(
 	_ context.Context,
 	req port.CreatePaymentRequest,
 ) (*port.CreatePaymentResponse, error) {
-	p = p.defaults()
-	if p.normalizedName() == "" || req.PaymentID == "" || req.AttemptID == "" || req.Amount <= 0 {
-		return nil, fmt.Errorf("invalid %s mock create payment request", p.Name)
+	p = p.withDefaults()
+	name := p.normalizedName()
+	if name == "" || req.PaymentID == "" ||
+		req.AttemptID == "" || req.Amount <= 0 {
+		return nil, newInvalidCreatePaymentRequestError(name)
 	}
 
+	response := p.newCreateResponse(req)
+	if err := p.applyPaymentInstructions(response, req); err != nil {
+		return nil, err
+	}
+	return response, nil
+}
+
+func (p Provider) newCreateResponse(
+	req port.CreatePaymentRequest,
+) *port.CreatePaymentResponse {
 	expiry := req.ExpiresAt
-	ref := p.ReferencePrefix + "-" + strings.ToUpper(req.AttemptID)
-	response := &port.CreatePaymentResponse{
-		ProviderReference: ref,
+	return &port.CreatePaymentResponse{
+		ProviderReference: p.reference(req.AttemptID),
 		Status:            domain.AttemptStatusPending,
 		ExpiresAt:         &expiry,
 	}
+}
 
+func (p Provider) applyPaymentInstructions(
+	response *port.CreatePaymentResponse,
+	req port.CreatePaymentRequest,
+) error {
 	switch req.Method {
 	case domain.PaymentMethodQRIS:
-		response.PaymentURL = p.CheckoutBaseURL + "/checkout/" + req.AttemptID
-		response.QRCode = "MOCKQR|" + p.normalizedName() + "|" + ref + "|" + fmt.Sprint(req.Amount)
-	case domain.PaymentMethodVA, domain.PaymentMethodBPD:
-		sum := sha256.Sum256([]byte(p.normalizedName() + ":" + req.AttemptID))
-		accountHash := int64(sum[0])<<32 |
-			int64(sum[1])<<24 |
-			int64(sum[2])<<16 |
-			int64(sum[3])<<8 |
-			int64(sum[4])
-		response.AccountNumber = fmt.Sprintf(
-			"%s%010d",
-			p.VirtualAccountTag,
-			accountHash,
+		response.PaymentURL = p.CheckoutBaseURL + checkoutPath + req.AttemptID
+		response.QRCode = fmt.Sprintf(
+			qrCodeFormat,
+			p.normalizedName(),
+			response.ProviderReference,
+			req.Amount,
 		)
-		response.PaymentURL = p.CheckoutBaseURL + "/va/" + req.AttemptID
+	case domain.PaymentMethodVA, domain.PaymentMethodBPD:
+		response.AccountNumber = p.virtualAccountNumber(req.AttemptID)
+		response.PaymentURL =
+			p.CheckoutBaseURL + virtualAccountPath + req.AttemptID
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
-		response.PaymentURL = p.CheckoutBaseURL + "/card/" + req.AttemptID
+		response.PaymentURL = p.CheckoutBaseURL + cardPath + req.AttemptID
 	case domain.PaymentMethodEWallet:
-		response.PaymentURL = p.CheckoutBaseURL + "/ewallet/" + req.AttemptID
+		response.PaymentURL = p.CheckoutBaseURL + ewalletPath + req.AttemptID
 	default:
-		return nil, fmt.Errorf("unsupported payment method %q", req.Method)
+		return newUnsupportedPaymentMethodError(req.Method)
 	}
+	return nil
+}
 
-	return response, nil
+func (p Provider) reference(attemptID string) string {
+	return p.ReferencePrefix + referenceSeparator + strings.ToUpper(attemptID)
+}
+
+func (p Provider) hasReferencePrefix(reference string) bool {
+	prefix := p.ReferencePrefix + referenceSeparator
+	return strings.HasPrefix(strings.ToLower(reference), strings.ToLower(prefix))
+}
+
+func (p Provider) virtualAccountNumber(attemptID string) string {
+	sum := sha256.Sum256(
+		[]byte(p.normalizedName() + accountHashInputSep + attemptID),
+	)
+	accountHash := binary.BigEndian.Uint32(sum[:accountHashBytes])
+	return fmt.Sprintf(accountNumberFormat, p.VirtualAccountTag, accountHash)
 }
 
 func (p Provider) GetPayment(
 	_ context.Context,
 	req port.GetPaymentRequest,
 ) (*port.GetPaymentResponse, error) {
-	p = p.defaults()
+	p = p.withDefaults()
 	if req.ProviderReference == "" {
-		return nil, fmt.Errorf("provider reference is required")
+		return nil, errProviderReferenceRequired
 	}
-	lowerReference := strings.ToLower(req.ProviderReference)
-	lowerPrefix := strings.ToLower(p.ReferencePrefix)
-	if !strings.HasPrefix(lowerReference, lowerPrefix+"-") {
-		return nil, fmt.Errorf("provider reference does not belong to %s", p.normalizedName())
+	if !p.hasReferencePrefix(req.ProviderReference) {
+		return nil, newProviderReferenceMismatchError(p.normalizedName())
 	}
 
 	return &port.GetPaymentResponse{
@@ -115,51 +144,56 @@ func (p Provider) ParseWebhook(
 	_ context.Context,
 	req port.WebhookRequest,
 ) (*domain.PaymentEvent, error) {
-	p = p.defaults()
-	var supplied string
-	for k, v := range req.Headers {
-		if strings.EqualFold(k, p.WebhookHeader) {
-			supplied = v
-			break
-		}
-	}
-	if supplied == "" || supplied != p.WebhookToken {
-		return nil, fmt.Errorf("invalid %s mock webhook token", p.normalizedName())
+	p = p.withDefaults()
+	suppliedToken := headerValue(req.Headers, p.WebhookHeader)
+	if suppliedToken == "" ||
+		subtle.ConstantTimeCompare(
+			[]byte(suppliedToken),
+			[]byte(p.WebhookToken),
+		) != 1 {
+		return nil, newInvalidWebhookTokenError(p.normalizedName())
 	}
 
 	var event domain.PaymentEvent
 	if err := json.Unmarshal(req.Body, &event); err != nil {
-		return nil, fmt.Errorf("decode %s mock webhook: %w", p.normalizedName(), err)
+		return nil, newDecodeWebhookError(p.normalizedName(), err)
 	}
+	if err := p.validateWebhookEvent(&event); err != nil {
+		return nil, err
+	}
+	if event.PaidAt == nil && event.Status == domain.AttemptStatusSucceeded {
+		now := time.Now().UTC()
+		event.PaidAt = &now
+	}
+	return &event, nil
+}
+
+func (p Provider) validateWebhookEvent(event *domain.PaymentEvent) error {
 	if event.EventID == "" || event.ProviderReference == "" {
-		return nil, fmt.Errorf("event_id and provider_reference are required")
+		return errWebhookRequiredFields
 	}
 	if event.Provider == "" {
 		event.Provider = p.normalizedName()
 	}
 	if !strings.EqualFold(event.Provider, p.normalizedName()) {
-		return nil, fmt.Errorf("webhook provider mismatch")
+		return errWebhookProviderMismatch
 	}
-
-	lowerReference := strings.ToLower(event.ProviderReference)
-	lowerPrefix := strings.ToLower(p.ReferencePrefix)
-	if !strings.HasPrefix(lowerReference, lowerPrefix+"-") {
-		return nil, fmt.Errorf("provider reference mismatch")
+	if !p.hasReferencePrefix(event.ProviderReference) {
+		return errProviderReferenceMismatch
 	}
-
-	switch event.Status {
-	case domain.AttemptStatusSucceeded,
-		domain.AttemptStatusFailed,
-		domain.AttemptStatusExpired,
-		domain.AttemptStatusCancelled:
-	default:
-		return nil, fmt.Errorf("unsupported webhook status %q", event.Status)
+	if !event.Status.IsTerminal() {
+		return newUnsupportedWebhookStatusError(string(event.Status))
 	}
-
-	if event.PaidAt == nil && event.Status == domain.AttemptStatusSucceeded {
-		now := time.Now().UTC()
-		event.PaidAt = &now
-	}
-
-	return &event, nil
+	return nil
 }
+
+func headerValue(headers map[string]string, name string) string {
+	for key, value := range headers {
+		if strings.EqualFold(key, name) {
+			return value
+		}
+	}
+	return ""
+}
+
+var _ port.Provider = Provider{}

@@ -11,12 +11,12 @@ type Provider struct{ mockkit.Provider }
 func New(webhookToken string) Provider {
 	return Provider{
 		Provider: mockkit.Provider{
-			Name:              "doku",
-			WebhookHeader:     "X-DOKU-Mock-Signature",
+			Name:              providerName,
+			WebhookHeader:     webhookHeader,
 			WebhookToken:      webhookToken,
-			ReferencePrefix:   "dku",
-			CheckoutBaseURL:   "https://mock-doku.local",
-			VirtualAccountTag: "DKU",
+			ReferencePrefix:   referencePrefix,
+			CheckoutBaseURL:   checkoutBaseURL,
+			VirtualAccountTag: virtualAccountTag,
 		},
 	}
 }

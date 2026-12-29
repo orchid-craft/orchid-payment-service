@@ -1,8 +1,6 @@
 package container
 
 import (
-	"fmt"
-
 	"github.com/orchid-craft/orchid-payment-service/config"
 	"github.com/orchid-craft/orchid-payment-service/infrastructure/memory"
 	"github.com/orchid-craft/orchid-payment-service/internal/common"
@@ -29,12 +27,12 @@ func NewPaymentDependencies(
 	providers map[usecase.ProviderName]port.Provider,
 ) (*PaymentDependencies, error) {
 	if err := cfg.Validate(); err != nil {
-		return nil, fmt.Errorf("invalid payment configuration: %w", err)
+		return nil, newInvalidPaymentConfigError(err)
 	}
 
 	router, err := usecase.NewProviderRouter(providers, cfg.Routing)
 	if err != nil {
-		return nil, fmt.Errorf("initialize payment provider router: %w", err)
+		return nil, newInitPaymentRouterError(err)
 	}
 
 	store := memory.NewPaymentStore()
@@ -52,56 +50,75 @@ func NewPaymentDependencies(
 }
 
 // NewDefaultPaymentDependencies builds payment dependencies from environment
-// configuration using the mock provider adapters.
+// configuration using the configured provider adapters.
 func NewDefaultPaymentDependencies() (*PaymentDependencies, error) {
 	cfg := config.LoadPaymentConfigFromEnv()
-	providers := map[usecase.ProviderName]port.Provider{
-		usecase.ProviderXendit: xendit.New(
-			xendit.Config{
-				SecretKey: common.GetEnvWithDefault(
-					"XENDIT_SECRET_KEY",
-					"",
-				),
-				CallbackToken: common.GetEnvWithDefault(
-					"XENDIT_CALLBACK_TOKEN",
-					common.GetEnvWithDefault(
-						"XENDIT_MOCK_WEBHOOK_TOKEN",
-						"xendit-local-token",
-					),
-				),
-				BaseURL: common.GetEnvWithDefault(
-					"XENDIT_BASE_URL",
-					"https://api.xendit.co",
-				),
-				Country: common.GetEnvWithDefault(
-					"XENDIT_COUNTRY",
-					"ID",
-				),
-				EWalletChannel: common.GetEnvWithDefault(
-					"XENDIT_EWALLET_CHANNEL",
-					"OVO,DANA,GOPAY,SHOPEEPAY,LINKAJA",
-				),
-			},
-		),
-		usecase.ProviderMidtrans: midtrans.New(
-			common.GetEnvWithDefault(
-				"MIDTRANS_MOCK_WEBHOOK_TOKEN",
-				"midtrans-local-token",
+	return NewPaymentDependencies(cfg, defaultPaymentProviders())
+}
+
+func defaultPaymentProviders() map[usecase.ProviderName]port.Provider {
+	return map[usecase.ProviderName]port.Provider{
+		usecase.ProviderXendit:   newXenditProvider(),
+		usecase.ProviderMidtrans: newMidtransProvider(),
+		usecase.ProviderDOKU:     newDOKUProvider(),
+		usecase.ProviderMock:     newMockProvider(),
+	}
+}
+
+func newXenditProvider() port.Provider {
+	return xendit.New(
+		xendit.Config{
+			SecretKey: common.GetEnvWithDefault(
+				envXenditSecretKey,
+				"",
 			),
-		),
-		usecase.ProviderDOKU: doku.New(
-			common.GetEnvWithDefault(
-				"DOKU_MOCK_WEBHOOK_TOKEN",
-				"doku-local-token",
+			CallbackToken: common.GetEnvWithDefault(
+				envXenditCallbackToken,
+				common.GetEnvWithDefault(
+					envXenditMockWebhookToken,
+					defaultXenditCallbackToken,
+				),
 			),
-		),
-		usecase.ProviderMock: mock.Provider{
-			Name: "mock",
-			WebhookToken: common.GetEnvWithDefault(
-				"MOCK_WEBHOOK_TOKEN",
-				"local-mock-token",
+			BaseURL: common.GetEnvWithDefault(
+				envXenditBaseURL,
+				defaultXenditBaseURL,
+			),
+			Country: common.GetEnvWithDefault(
+				envXenditCountry,
+				defaultXenditCountry,
+			),
+			EWalletChannel: common.GetEnvWithDefault(
+				envXenditEWalletChannel,
+				defaultXenditEWalletChannel,
 			),
 		},
+	)
+}
+
+func newMidtransProvider() port.Provider {
+	return midtrans.New(
+		common.GetEnvWithDefault(
+			envMidtransMockWebhookToken,
+			defaultMidtransWebhookToken,
+		),
+	)
+}
+
+func newDOKUProvider() port.Provider {
+	return doku.New(
+		common.GetEnvWithDefault(
+			envDOKUMockWebhookToken,
+			defaultDOKUWebhookToken,
+		),
+	)
+}
+
+func newMockProvider() port.Provider {
+	return mock.Provider{
+		Name: string(usecase.ProviderMock),
+		WebhookToken: common.GetEnvWithDefault(
+			envMockWebhookToken,
+			defaultMockWebhookToken,
+		),
 	}
-	return NewPaymentDependencies(cfg, providers)
 }

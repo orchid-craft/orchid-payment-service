@@ -5,8 +5,8 @@ package xendit
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/json"
-	"fmt"
 	"strings"
 	"time"
 
@@ -21,23 +21,14 @@ type Provider struct {
 }
 
 func New(cfg Config) *Provider {
-	if cfg.CallbackToken == "" {
-		cfg.CallbackToken = defaultCallbackToken
-	}
-	if cfg.BaseURL == "" {
-		cfg.BaseURL = defaultBaseURL
-	}
-	if cfg.Country == "" {
-		cfg.Country = defaultCountry
-	}
-
+	cfg = withDefaults(cfg)
 	if cfg.SecretKey == "" {
 		if cfg.EWalletChannel == "" {
 			cfg.EWalletChannel = defaultMockEWallet
 		}
 		return &Provider{
 			cfg:     cfg,
-			gateway: newMockGateway(cfg),
+			gateway: newMockGateway(),
 			mock:    true,
 		}
 	}
@@ -48,38 +39,63 @@ func New(cfg Config) *Provider {
 	}
 }
 
+func withDefaults(cfg Config) Config {
+	if cfg.CallbackToken == "" {
+		cfg.CallbackToken = defaultCallbackToken
+	}
+	if cfg.BaseURL == "" {
+		cfg.BaseURL = defaultBaseURL
+	}
+	if cfg.Country == "" {
+		cfg.Country = defaultCountry
+	}
+	return cfg
+}
+
 func (p *Provider) CreatePayment(
 	ctx context.Context,
 	req port.CreatePaymentRequest,
 ) (*port.CreatePaymentResponse, error) {
 	payment, err := p.gateway.CreatePayment(
 		ctx,
-		paymentRequest{
-			PaymentID:      req.PaymentID,
-			AttemptID:      req.AttemptID,
-			InvoiceNumber:  req.InvoiceNumber,
-			Amount:         req.Amount,
-			Currency:       req.Currency,
-			Method:         req.Method,
-			Customer:       req.Customer,
-			ExpiresAt:      req.ExpiresAt,
-			CallbackURL:    req.CallbackURL,
-			IdempotencyKey: req.IdempotencyKey,
-			EWalletChannel: p.cfg.EWalletChannel,
-		},
+		newGatewayPaymentRequest(req, p.cfg.EWalletChannel),
 	)
 	if err != nil {
 		return nil, err
 	}
+	return newPortCreatePaymentResponse(payment), nil
+}
 
+func newGatewayPaymentRequest(
+	req port.CreatePaymentRequest,
+	eWalletChannel string,
+) paymentRequest {
+	return paymentRequest{
+		PaymentID:      req.PaymentID,
+		AttemptID:      req.AttemptID,
+		InvoiceNumber:  req.InvoiceNumber,
+		Amount:         req.Amount,
+		Currency:       req.Currency,
+		Method:         req.Method,
+		Customer:       req.Customer,
+		ExpiresAt:      req.ExpiresAt,
+		CallbackURL:    req.CallbackURL,
+		IdempotencyKey: req.IdempotencyKey,
+		EWalletChannel: eWalletChannel,
+	}
+}
+
+func newPortCreatePaymentResponse(
+	payment *paymentResponse,
+) *port.CreatePaymentResponse {
 	return &port.CreatePaymentResponse{
 		ProviderReference: payment.ID,
-		Status:            mapStatus(payment.Status),
+		Status:            normalizeAttemptStatus(payment.Status),
 		PaymentURL:        payment.PaymentURL,
 		QRCode:            payment.QRCode,
 		AccountNumber:     payment.AccountNumber,
 		ExpiresAt:         payment.ExpiresAt,
-	}, nil
+	}
 }
 
 func (p *Provider) GetPayment(
@@ -90,63 +106,70 @@ func (p *Provider) GetPayment(
 	if err != nil {
 		return nil, err
 	}
+	return newPortGetPaymentResponse(payment), nil
+}
 
+func newPortGetPaymentResponse(
+	payment *paymentResponse,
+) *port.GetPaymentResponse {
 	return &port.GetPaymentResponse{
 		ProviderReference: payment.ID,
-		Status:            mapStatus(payment.Status),
+		Status:            normalizeAttemptStatus(payment.Status),
 		Amount:            payment.Amount,
 		Currency:          payment.Currency,
 		PaidAt:            payment.PaidAt,
-	}, nil
+	}
 }
 
 func (p *Provider) ParseWebhook(
 	ctx context.Context,
 	req port.WebhookRequest,
 ) (*domain.PaymentEvent, error) {
-	suppliedToken := headerValue(req.Headers, realCallbackHeader)
-	if suppliedToken == "" {
-		suppliedToken = headerValue(req.Headers, callbackTokenHeader)
+	if err := p.authorizeWebhook(req.Headers); err != nil {
+		return nil, err
 	}
-	if suppliedToken == "" || suppliedToken != p.cfg.CallbackToken {
-		return nil, fmt.Errorf("invalid xendit callback token")
-	}
-
 	if p.mock {
 		return parseMockWebhook(req.Body)
 	}
 	return p.parseSessionWebhook(ctx, req.Body)
 }
 
+func (p *Provider) authorizeWebhook(headers map[string]string) error {
+	suppliedToken := headerValue(headers, headerCallbackToken)
+	if suppliedToken == "" {
+		suppliedToken = headerValue(headers, headerMockCallbackToken)
+	}
+	if suppliedToken == "" ||
+		subtle.ConstantTimeCompare(
+			[]byte(suppliedToken),
+			[]byte(p.cfg.CallbackToken),
+		) != 1 {
+		return errInvalidCallbackToken
+	}
+	return nil
+}
+
 func parseMockWebhook(body []byte) (*domain.PaymentEvent, error) {
 	var payload mockWebhookPayload
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return nil, fmt.Errorf("decode xendit webhook: %w", err)
+		return nil, newDecodeWebhookError(err)
 	}
 	if payload.EventID == "" || payload.ProviderReference == "" {
-		return nil, fmt.Errorf("event_id and provider_reference are required")
+		return nil, errWebhookRequiredFields
 	}
 	if payload.Provider == "" {
 		payload.Provider = providerName
 	}
 	if !strings.EqualFold(payload.Provider, providerName) {
-		return nil, fmt.Errorf("webhook provider mismatch")
+		return nil, errWebhookProviderMismatch
 	}
-	if !strings.HasPrefix(
-		strings.ToLower(payload.ProviderReference),
-		referencePrefix+"-",
-	) {
-		return nil, fmt.Errorf("provider reference mismatch")
+	if !hasMockReferencePrefix(payload.ProviderReference) {
+		return nil, errWebhookReferenceMismatch
 	}
 
-	status := mapStatus(payload.Status)
-	switch status {
-	case domain.AttemptStatusSucceeded,
-		domain.AttemptStatusFailed,
-		domain.AttemptStatusExpired,
-		domain.AttemptStatusCancelled:
-	default:
-		return nil, fmt.Errorf("unsupported webhook status %q", payload.Status)
+	status := normalizeAttemptStatus(payload.Status)
+	if !status.IsTerminal() {
+		return nil, newUnsupportedWebhookStatusError(payload.Status)
 	}
 
 	event := &domain.PaymentEvent{
@@ -159,12 +182,17 @@ func parseMockWebhook(body []byte) (*domain.PaymentEvent, error) {
 		Currency:          payload.Currency,
 		PaidAt:            payload.PaidAt,
 	}
-	if event.PaidAt == nil && event.Status == domain.AttemptStatusSucceeded {
-		now := time.Now().UTC()
-		event.PaidAt = &now
-	}
-
+	ensureSucceededPaidAt(event)
 	return event, nil
+}
+
+func ensureSucceededPaidAt(event *domain.PaymentEvent) {
+	if event.PaidAt != nil ||
+		event.Status != domain.AttemptStatusSucceeded {
+		return
+	}
+	now := time.Now().UTC()
+	event.PaidAt = &now
 }
 
 func (p *Provider) parseSessionWebhook(
@@ -173,10 +201,10 @@ func (p *Provider) parseSessionWebhook(
 ) (*domain.PaymentEvent, error) {
 	var payload sessionWebhookPayload
 	if err := json.Unmarshal(body, &payload); err != nil {
-		return nil, fmt.Errorf("decode xendit webhook: %w", err)
+		return nil, newDecodeWebhookError(err)
 	}
 	if payload.Data.PaymentSessionID == "" {
-		return nil, fmt.Errorf("xendit webhook is missing payment_session_id")
+		return nil, errWebhookMissingSessionID
 	}
 
 	status, err := mapWebhookStatus(payload.Event, payload.Data.Status)
@@ -184,59 +212,73 @@ func (p *Provider) parseSessionWebhook(
 		return nil, err
 	}
 
-	amount := payload.Data.Amount
-	currency := payload.Data.Currency
-	if amount <= 0 || currency == "" {
-		details, fetchErr := p.gateway.GetPayment(
-			ctx,
-			payload.Data.PaymentSessionID,
-		)
-		if fetchErr != nil {
-			return nil, fmt.Errorf(
-				"fetch xendit session for webhook: %w",
-				fetchErr,
-			)
-		}
-		if amount <= 0 {
-			amount = details.Amount
-		}
-		if currency == "" {
-			currency = details.Currency
-		}
+	amount, currency, err := p.resolveWebhookDetails(ctx, payload.Data)
+	if err != nil {
+		return nil, err
 	}
 
-	eventID := strings.Join(
+	event := &domain.PaymentEvent{
+		EventID:           sessionWebhookEventID(payload),
+		Provider:          providerName,
+		ProviderReference: payload.Data.PaymentSessionID,
+		Status:            status,
+		Amount:            amount,
+		Currency:          currency,
+	}
+	if status == domain.AttemptStatusSucceeded {
+		event.PaidAt = sessionWebhookPaidAt(payload, time.Now().UTC())
+	}
+	return event, nil
+}
+
+func (p *Provider) resolveWebhookDetails(
+	ctx context.Context,
+	data sessionWebhookData,
+) (int64, string, error) {
+	amount := data.Amount
+	currency := data.Currency
+	if amount > 0 && currency != "" {
+		return amount, currency, nil
+	}
+
+	details, err := p.gateway.GetPayment(ctx, data.PaymentSessionID)
+	if err != nil {
+		return 0, "", newFetchSessionForWebhookError(err)
+	}
+	if amount <= 0 {
+		amount = details.Amount
+	}
+	if currency == "" {
+		currency = details.Currency
+	}
+	return amount, currency, nil
+}
+
+func sessionWebhookEventID(payload sessionWebhookPayload) string {
+	return strings.Join(
 		[]string{
 			payload.Event,
 			payload.Data.PaymentSessionID,
 			payload.Data.PaymentID,
 			payload.Data.Status,
 		},
-		":",
+		webhookEventIDSeparator,
 	)
-	var paidAt *time.Time
-	if status == domain.AttemptStatusSucceeded {
-		switch {
-		case payload.Data.Updated != nil:
-			paidAt = payload.Data.Updated
-		case !payload.Created.IsZero():
-			created := payload.Created
-			paidAt = &created
-		default:
-			now := time.Now().UTC()
-			paidAt = &now
-		}
-	}
+}
 
-	return &domain.PaymentEvent{
-		EventID:           eventID,
-		Provider:          providerName,
-		ProviderReference: payload.Data.PaymentSessionID,
-		Status:            status,
-		Amount:            amount,
-		Currency:          currency,
-		PaidAt:            paidAt,
-	}, nil
+func sessionWebhookPaidAt(
+	payload sessionWebhookPayload,
+	now time.Time,
+) *time.Time {
+	switch {
+	case payload.Data.Updated != nil:
+		return payload.Data.Updated
+	case !payload.Created.IsZero():
+		created := payload.Created
+		return &created
+	default:
+		return &now
+	}
 }
 
 func mapWebhookStatus(
@@ -244,42 +286,21 @@ func mapWebhookStatus(
 	status string,
 ) (domain.AttemptStatus, error) {
 	if strings.TrimSpace(status) != "" {
-		mapped := mapStatus(status)
-		switch mapped {
-		case domain.AttemptStatusSucceeded,
-			domain.AttemptStatusFailed,
-			domain.AttemptStatusExpired,
-			domain.AttemptStatusCancelled:
+		mapped := normalizeAttemptStatus(status)
+		if mapped.IsTerminal() {
 			return mapped, nil
 		}
 	}
 
 	switch strings.ToLower(strings.TrimSpace(event)) {
-	case "payment_session.completed":
+	case eventPaymentSessionCompleted:
 		return domain.AttemptStatusSucceeded, nil
-	case "payment_session.expired":
+	case eventPaymentSessionExpired:
 		return domain.AttemptStatusExpired, nil
-	case "payment_session.canceled", "payment_session.cancelled":
+	case eventPaymentSessionCanceled, eventPaymentSessionCancelled:
 		return domain.AttemptStatusCancelled, nil
 	default:
-		return "", fmt.Errorf("unsupported xendit webhook event %q", event)
-	}
-}
-
-func mapStatus(status string) domain.AttemptStatus {
-	switch strings.ToUpper(strings.TrimSpace(status)) {
-	case "ACTIVE", "PENDING", "REQUIRES_ACTION":
-		return domain.AttemptStatusPending
-	case "COMPLETED", "SUCCEEDED", "PAID":
-		return domain.AttemptStatusSucceeded
-	case "FAILED":
-		return domain.AttemptStatusFailed
-	case "EXPIRED":
-		return domain.AttemptStatusExpired
-	case "CANCELED", "CANCELLED":
-		return domain.AttemptStatusCancelled
-	default:
-		return domain.AttemptStatusUnknown
+		return "", newUnsupportedWebhookEventError(event)
 	}
 }
 

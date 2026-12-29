@@ -1,7 +1,6 @@
 package config
 
 import (
-	"fmt"
 	"os"
 	"strings"
 
@@ -21,10 +20,10 @@ type PaymentConfig struct {
 
 func (c PaymentConfig) Validate() error {
 	if strings.TrimSpace(c.DefaultCurrency) == "" {
-		return fmt.Errorf("payment default currency is required")
+		return ErrPaymentDefaultCurrencyRequired
 	}
 	if len(c.Routing) == 0 {
-		return fmt.Errorf("payment routing must configure at least one method")
+		return ErrPaymentRoutingRequired
 	}
 
 	for method, provider := range c.Routing {
@@ -34,18 +33,10 @@ func (c PaymentConfig) Validate() error {
 
 		providerCfg, ok := c.Providers[provider]
 		if !ok {
-			return fmt.Errorf(
-				"payment method %s references unknown provider %q",
-				method,
-				provider,
-			)
+			return newPaymentRouteUnknownProviderError(method, provider)
 		}
 		if !providerCfg.Enabled {
-			return fmt.Errorf(
-				"payment method %s references disabled provider %q",
-				method,
-				provider,
-			)
+			return newPaymentRouteDisabledProviderError(method, provider)
 		}
 	}
 	return nil
@@ -53,45 +44,62 @@ func (c PaymentConfig) Validate() error {
 
 // LoadPaymentConfigFromEnv builds PaymentConfig from environment variables.
 func LoadPaymentConfigFromEnv() PaymentConfig {
-	providers := map[usecase.ProviderName]ProviderConfig{
-		usecase.ProviderXendit: {
-			Enabled: true,
-		},
-		usecase.ProviderMidtrans: {
-			Enabled: true,
-		},
-		usecase.ProviderDOKU: {
-			Enabled: true,
-		},
-		usecase.ProviderMock: {
-			Enabled: true,
-		},
-	}
 	return PaymentConfig{
 		DefaultCurrency: envOrDefault(
-			"PAYMENT_DEFAULT_CURRENCY",
-			"IDR",
+			envPaymentDefaultCurrency,
+			defaultPaymentCurrency,
 		),
-		Providers: providers,
-		Routing: map[domain.PaymentMethod]usecase.ProviderName{
-			domain.PaymentMethodQRIS:    routeFromEnv("QRIS", "xendit"),
-			domain.PaymentMethodVA:      routeFromEnv("VA", "midtrans"),
-			domain.PaymentMethodCC:      routeFromEnv("CC", "doku"),
-			domain.PaymentMethodKKI:     routeFromEnv("KKI", "xendit"),
-			domain.PaymentMethodBPD:     routeFromEnv("BPD", "midtrans"),
-			domain.PaymentMethodEWallet: routeFromEnv("EWALLET", "xendit"),
-		},
+		Providers: defaultProviderConfigs(),
+		Routing:   defaultRoutingFromEnv(),
 	}
 }
 
-func routeFromEnv(method, fallback string) usecase.ProviderName {
-	value := strings.ToLower(
-		strings.TrimSpace(
-			os.Getenv("PAYMENT_ROUTE_" + method),
+func defaultProviderConfigs() map[usecase.ProviderName]ProviderConfig {
+	return map[usecase.ProviderName]ProviderConfig{
+		usecase.ProviderXendit:   {Enabled: true},
+		usecase.ProviderMidtrans: {Enabled: true},
+		usecase.ProviderDOKU:     {Enabled: true},
+		usecase.ProviderMock:     {Enabled: true},
+	}
+}
+
+func defaultRoutingFromEnv() map[domain.PaymentMethod]usecase.ProviderName {
+	return map[domain.PaymentMethod]usecase.ProviderName{
+		domain.PaymentMethodQRIS: routeFromEnv(
+			domain.PaymentMethodQRIS,
+			usecase.ProviderXendit,
 		),
-	)
+		domain.PaymentMethodVA: routeFromEnv(
+			domain.PaymentMethodVA,
+			usecase.ProviderMidtrans,
+		),
+		domain.PaymentMethodCC: routeFromEnv(
+			domain.PaymentMethodCC,
+			usecase.ProviderDOKU,
+		),
+		domain.PaymentMethodKKI: routeFromEnv(
+			domain.PaymentMethodKKI,
+			usecase.ProviderXendit,
+		),
+		domain.PaymentMethodBPD: routeFromEnv(
+			domain.PaymentMethodBPD,
+			usecase.ProviderMidtrans,
+		),
+		domain.PaymentMethodEWallet: routeFromEnv(
+			domain.PaymentMethodEWallet,
+			usecase.ProviderXendit,
+		),
+	}
+}
+
+func routeFromEnv(
+	method domain.PaymentMethod,
+	fallback usecase.ProviderName,
+) usecase.ProviderName {
+	key := envPaymentRoutePrefix + string(method)
+	value := strings.ToLower(strings.TrimSpace(os.Getenv(key)))
 	if value == "" {
-		value = fallback
+		return fallback
 	}
 	return usecase.ProviderName(value)
 }

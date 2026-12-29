@@ -1,4 +1,5 @@
-// Package midtrans provides a Midtrans-shaped mock adapter. No Midtrans API is called.
+// Package midtrans provides a Midtrans-shaped mock adapter. No Midtrans API is
+// called.
 package midtrans
 
 import (
@@ -11,12 +12,12 @@ type Provider struct{ mockkit.Provider }
 func New(webhookToken string) Provider {
 	return Provider{
 		Provider: mockkit.Provider{
-			Name:              "midtrans",
-			WebhookHeader:     "X-Midtrans-Mock-Signature",
+			Name:              providerName,
+			WebhookHeader:     webhookHeader,
 			WebhookToken:      webhookToken,
-			ReferencePrefix:   "mdt",
-			CheckoutBaseURL:   "https://mock-midtrans.local",
-			VirtualAccountTag: "MDT",
+			ReferencePrefix:   referencePrefix,
+			CheckoutBaseURL:   checkoutBaseURL,
+			VirtualAccountTag: virtualAccountTag,
 		},
 	}
 }

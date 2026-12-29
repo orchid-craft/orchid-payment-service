@@ -2,13 +2,15 @@ package memory
 
 import (
 	"context"
+	"sort"
 	"sync"
 
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/domain"
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/repository"
 )
 
-// PaymentStore is a concurrency-safe in-memory implementation for local development and tests only.
+// PaymentStore is a concurrency-safe in-memory implementation for local
+// development and tests only.
 type PaymentStore struct {
 	mu           sync.RWMutex
 	payments     map[string]*domain.Payment
@@ -65,12 +67,12 @@ func (s *PaymentStore) GetPaymentByInvoiceID(
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	pid, ok := s.invoiceIndex[id]
+	paymentID, ok := s.invoiceIndex[id]
 	if !ok {
 		return nil, repository.ErrNotFound
 	}
 
-	cp := *s.payments[pid]
+	cp := *s.payments[paymentID]
 	return &cp, nil
 }
 
@@ -84,8 +86,8 @@ func (s *PaymentStore) CreateAttempt(
 	if _, ok := s.payments[a.PaymentID]; !ok {
 		return repository.ErrNotFound
 	}
-	for _, v := range s.attempts {
-		if v.IdempotencyKey == a.IdempotencyKey {
+	for _, existing := range s.attempts {
+		if existing.IdempotencyKey == a.IdempotencyKey {
 			return ErrAttemptIdempotencyKeyExists
 		}
 	}
@@ -114,12 +116,12 @@ func (s *PaymentStore) GetAttemptByID(
 func (s *PaymentStore) GetAttemptByProviderReference(
 	_ context.Context,
 	provider string,
-	ref string,
+	reference string,
 ) (*domain.PaymentAttempt, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	id, ok := s.providerRefs[provider+":"+ref]
+	id, ok := s.providerRefs[providerReferenceKey(provider, reference)]
 	if !ok {
 		return nil, repository.ErrNotFound
 	}
@@ -142,7 +144,8 @@ func (s *PaymentStore) UpdateAttempt(
 	cp := *a
 	s.attempts[a.ID] = &cp
 	if a.ProviderReference != "" {
-		s.providerRefs[a.Provider+":"+a.ProviderReference] = a.ID
+		key := providerReferenceKey(a.Provider, a.ProviderReference)
+		s.providerRefs[key] = a.ID
 	}
 	return nil
 }
@@ -170,7 +173,7 @@ func (s *PaymentStore) SaveWebhookEvent(
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	key := e.Provider + ":" + e.EventID
+	key := webhookEventKey(e.Provider, e.EventID)
 	if _, ok := s.events[key]; ok {
 		return false, nil
 	}
@@ -186,12 +189,35 @@ func (s *PaymentStore) ListAttempts(
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	out := []*domain.PaymentAttempt{}
-	for _, a := range s.attempts {
-		if a.PaymentID == paymentID {
-			cp := *a
-			out = append(out, &cp)
+	attempts := make([]*domain.PaymentAttempt, 0)
+	for _, attempt := range s.attempts {
+		if attempt.PaymentID == paymentID {
+			cp := *attempt
+			attempts = append(attempts, &cp)
 		}
 	}
-	return out, nil
+	sortAttempts(attempts)
+	return attempts, nil
+}
+
+func sortAttempts(attempts []*domain.PaymentAttempt) {
+	sort.Slice(attempts, func(i, j int) bool {
+		left := attempts[i]
+		right := attempts[j]
+		if left.AttemptNumber != right.AttemptNumber {
+			return left.AttemptNumber < right.AttemptNumber
+		}
+		if !left.CreatedAt.Equal(right.CreatedAt) {
+			return left.CreatedAt.Before(right.CreatedAt)
+		}
+		return left.ID < right.ID
+	})
+}
+
+func providerReferenceKey(provider, reference string) string {
+	return provider + compositeKeySeparator + reference
+}
+
+func webhookEventKey(provider, eventID string) string {
+	return provider + compositeKeySeparator + eventID
 }

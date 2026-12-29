@@ -9,29 +9,80 @@ const (
 
 // Default adapter configuration.
 const (
-	defaultCallbackToken = "local-mock-token"
-	defaultBaseURL       = "https://api.xendit.co"
-	defaultCountry       = "ID"
-	defaultMockEWallet   = channelOVO
+	defaultCallbackToken     = "local-mock-token"
+	defaultBaseURL           = "https://api.xendit.co"
+	defaultCountry           = "ID"
+	defaultMockEWallet       = channelOVO
+	defaultCustomerName      = "Customer"
+	defaultCustomerReference = "customer"
 )
 
 // Callback token headers.
 const (
-	callbackTokenHeader = "X-Xendit-Callback-Token"
-	realCallbackHeader  = "x-callback-token"
+	headerCallbackToken     = "x-callback-token"
+	headerMockCallbackToken = "X-Xendit-Callback-Token"
 )
 
 // HTTP client and request configuration.
 const (
-	sessionsPath       = "/sessions"
-	maxResponseBytes   = 1 << 20
-	defaultHTTPTimeout = 15 * time.Second
+	sessionsPath             = "/sessions"
+	maxResponseBytes         = 1 << 20
+	maxErrorBodyLength       = 300
+	defaultHTTPTimeout       = 15 * time.Second
+	headerAccept             = "Accept"
+	headerContentType        = "Content-Type"
+	contentTypeJSON          = "application/json"
+	channelListSeparator     = ","
+	sessionDescriptionPrefix = "Payment "
+	webhookEventIDSeparator  = ":"
+)
+
+// Phone number normalization configuration.
+const (
+	indonesiaInternationalCode = "+62"
+	indonesiaCountryCode       = "62"
+	indonesiaLocalPrefix       = "0"
+	internationalPhoneMarker   = "+"
 )
 
 // Xendit Payment Session configuration.
 const (
 	sessionTypePay         = "PAY"
 	sessionModePaymentLink = "PAYMENT_LINK"
+)
+
+// Session metadata keys.
+const (
+	metadataPaymentID     = "payment_id"
+	metadataAttemptID     = "attempt_id"
+	metadataInvoiceNumber = "invoice_number"
+)
+
+// Customer configuration.
+const (
+	customerTypeIndividual = "INDIVIDUAL"
+)
+
+// Xendit status values.
+const (
+	statusActive         = "ACTIVE"
+	statusPending        = "PENDING"
+	statusRequiresAction = "REQUIRES_ACTION"
+	statusCompleted      = "COMPLETED"
+	statusSucceeded      = "SUCCEEDED"
+	statusPaid           = "PAID"
+	statusFailed         = "FAILED"
+	statusExpired        = "EXPIRED"
+	statusCanceled       = "CANCELED"
+	statusCancelled      = "CANCELLED"
+)
+
+// Xendit webhook events.
+const (
+	eventPaymentSessionCompleted = "payment_session.completed"
+	eventPaymentSessionExpired   = "payment_session.expired"
+	eventPaymentSessionCanceled  = "payment_session.canceled"
+	eventPaymentSessionCancelled = "payment_session.cancelled"
 )
 
 // Direct payment channel codes.
@@ -67,7 +118,16 @@ const (
 
 // Mock gateway reference and payment URL configuration.
 const (
-	referencePrefix     = "xnd"
-	mockCheckoutBaseURL = "https://mock-xendit.local"
-	virtualAccountTag   = "XND"
+	referencePrefix        = "xnd"
+	referenceSeparator     = "-"
+	mockCheckoutBaseURL    = "https://mock-xendit.local"
+	mockCheckoutPath       = "/checkout/"
+	mockVirtualAccountPath = "/va/"
+	mockCardPath           = "/card/"
+	mockEWalletPath        = "/ewallet/"
+	virtualAccountTag      = "XND"
+	mockHashPrefix         = "xendit:"
+	mockHashBytes          = 4
+	accountNumberFormat    = "%s%010d"
+	mockQRCodeFormat       = "MOCKQR|xendit|%s|%d"
 )

@@ -3,18 +3,17 @@ package xendit
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/binary"
 	"fmt"
 	"strings"
 
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/domain"
 )
 
-type mockGateway struct {
-	cfg Config
-}
+type mockGateway struct{}
 
-func newMockGateway(cfg Config) *mockGateway {
-	return &mockGateway{cfg: cfg}
+func newMockGateway() *mockGateway {
+	return &mockGateway{}
 }
 
 func (g *mockGateway) CreatePayment(
@@ -22,61 +21,84 @@ func (g *mockGateway) CreatePayment(
 	req paymentRequest,
 ) (*paymentResponse, error) {
 	if req.PaymentID == "" || req.AttemptID == "" || req.Amount <= 0 {
-		return nil, fmt.Errorf("invalid xendit mock create payment request")
+		return nil, errInvalidMockCreateRequest
 	}
 	if req.Method == domain.PaymentMethodEWallet && req.EWalletChannel == "" {
-		return nil, fmt.Errorf("xendit e-wallet channel is required")
+		return nil, errEWalletChannelRequired
 	}
 
+	response := newMockPaymentResponse(req)
+	if err := applyMockInstructions(response, req); err != nil {
+		return nil, err
+	}
+	return response, nil
+}
+
+func newMockPaymentResponse(req paymentRequest) *paymentResponse {
 	expiry := req.ExpiresAt
-	ref := referencePrefix + "-" + strings.ToUpper(req.AttemptID)
-	response := &paymentResponse{
-		ID:        ref,
-		Status:    "PENDING",
+	return &paymentResponse{
+		ID:        mockProviderReference(req.AttemptID),
+		Status:    statusPending,
 		ExpiresAt: &expiry,
 	}
+}
 
+func applyMockInstructions(
+	response *paymentResponse,
+	req paymentRequest,
+) error {
 	switch req.Method {
 	case domain.PaymentMethodQRIS:
-		response.PaymentURL = mockCheckoutBaseURL + "/checkout/" + req.AttemptID
-		response.QRCode = "MOCKQR|xendit|" + ref + "|" + fmt.Sprint(req.Amount)
+		response.PaymentURL =
+			mockCheckoutBaseURL + mockCheckoutPath + req.AttemptID
+		response.QRCode = formatMockQRCode(response.ID, req.Amount)
 	case domain.PaymentMethodVA, domain.PaymentMethodBPD:
-		sum := sha256.Sum256([]byte("xendit:" + req.AttemptID))
-		accountHash := int64(sum[0])<<32 |
-			int64(sum[1])<<24 |
-			int64(sum[2])<<16 |
-			int64(sum[3])<<8 |
-			int64(sum[4])
-		response.AccountNumber = fmt.Sprintf(
-			"%s%010d",
-			virtualAccountTag,
-			accountHash,
-		)
-		response.PaymentURL = mockCheckoutBaseURL + "/va/" + req.AttemptID
+		response.AccountNumber = mockVirtualAccountNumber(req.AttemptID)
+		response.PaymentURL =
+			mockCheckoutBaseURL + mockVirtualAccountPath + req.AttemptID
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
-		response.PaymentURL = mockCheckoutBaseURL + "/card/" + req.AttemptID
+		response.PaymentURL = mockCheckoutBaseURL + mockCardPath + req.AttemptID
 	case domain.PaymentMethodEWallet:
-		response.PaymentURL = mockCheckoutBaseURL + "/ewallet/" + req.AttemptID
+		response.PaymentURL =
+			mockCheckoutBaseURL + mockEWalletPath + req.AttemptID
 	default:
-		return nil, fmt.Errorf("unsupported payment method %q", req.Method)
+		return newUnsupportedMethodError(req.Method)
 	}
+	return nil
+}
 
-	return response, nil
+func formatMockQRCode(reference string, amount int64) string {
+	return fmt.Sprintf(mockQRCodeFormat, reference, amount)
+}
+
+func mockProviderReference(attemptID string) string {
+	return referencePrefix + referenceSeparator + strings.ToUpper(attemptID)
+}
+
+func hasMockReferencePrefix(reference string) bool {
+	prefix := referencePrefix + referenceSeparator
+	return strings.HasPrefix(strings.ToLower(reference), prefix)
+}
+
+func mockVirtualAccountNumber(attemptID string) string {
+	sum := sha256.Sum256([]byte(mockHashPrefix + attemptID))
+	accountHash := binary.BigEndian.Uint32(sum[:mockHashBytes])
+	return fmt.Sprintf(accountNumberFormat, virtualAccountTag, accountHash)
 }
 
 func (g *mockGateway) GetPayment(
 	_ context.Context,
-	chargeID string,
+	reference string,
 ) (*paymentResponse, error) {
-	if chargeID == "" {
-		return nil, fmt.Errorf("provider reference is required")
+	if reference == "" {
+		return nil, errProviderReferenceRequired
 	}
-	if !strings.HasPrefix(strings.ToLower(chargeID), referencePrefix+"-") {
-		return nil, fmt.Errorf("provider reference does not belong to xendit")
+	if !hasMockReferencePrefix(reference) {
+		return nil, errReferenceNotOwned
 	}
 
 	return &paymentResponse{
-		ID:     chargeID,
-		Status: "PENDING",
+		ID:     reference,
+		Status: statusPending,
 	}, nil
 }
