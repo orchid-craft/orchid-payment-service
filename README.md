@@ -31,7 +31,7 @@ Payment service berbasis Go dengan pendekatan **Ports and Adapters (Hexagonal Ar
 
 ## Quick start
 
-Persyaratan: Go 1.24.5 atau lebih baru.
+Persyaratan: Go 1.27.5 atau lebih baru.
 
 ```bash
 git clone git@github.com:orchid-craft/orchid-payment-service.git

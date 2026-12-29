@@ -58,7 +58,7 @@ func (e *BuyerRoles) UnmarshalGQL(v any) error {
 }
 
 func (e BuyerRoles) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
 }
 
 func (e *BuyerRoles) UnmarshalJSON(b []byte) error {
@@ -117,7 +117,7 @@ func (e *Origin) UnmarshalGQL(v any) error {
 }
 
 func (e Origin) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
 }
 
 func (e *Origin) UnmarshalJSON(b []byte) error {
@@ -174,7 +174,7 @@ func (e *SellerRoles) UnmarshalGQL(v any) error {
 }
 
 func (e SellerRoles) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
 }
 
 func (e *SellerRoles) UnmarshalJSON(b []byte) error {

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Go 1.24.5+
+- Go 1.27.5+
 - Git
 - cURL untuk smoke test
 

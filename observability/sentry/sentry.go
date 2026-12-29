@@ -42,26 +42,30 @@ func SentryLogger(err error, args ...any) {
 
 	hub := sentry.CurrentHub().Clone()
 
-	//set extra context to Sentry
+	// set extra context to Sentry
 	hub.WithScope(func(scope *sentry.Scope) {
 		// Set Sentry Error Level
 		scope.SetLevel(sentry.LevelError)
+
+		extras := sentry.Context{}
 		for _, arg := range args {
 			switch v := arg.(type) {
 			case map[string]any:
-				for idx, row := range arg.(map[string]any) {
-					scope.SetExtra(idx, row)
+				for idx, row := range v {
+					extras[idx] = row
 				}
 
 			case *http.Request:
 				scope.SetRequest(v)
 
 			default:
-				switch reflect.TypeOf(arg).Kind() {
-				case reflect.Struct:
-					scope.SetExtra("data", arg)
+				if arg != nil && reflect.TypeOf(arg).Kind() == reflect.Struct {
+					extras["data"] = arg
 				}
 			}
+		}
+		if len(extras) > 0 {
+			scope.SetContext("extra", extras)
 		}
 
 		hub.CaptureException(err)

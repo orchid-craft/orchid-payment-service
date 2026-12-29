@@ -4,12 +4,12 @@ package generated
 
 import (
 	"context"
-	"errors"
-	"github.com/orchid-craft/orchid-payment-service/internal/common/model"
+	"math"
 	"strconv"
 	"sync/atomic"
 
 	"github.com/99designs/gqlgen/graphql"
+	"github.com/orchid-craft/orchid-payment-service/internal/common/model"
 	"github.com/vektah/gqlparser/v2/ast"
 )
 
@@ -21,10 +21,6 @@ import (
 
 // endregion ***************************** args.gotpl *****************************
 
-// region    ************************** directives.gotpl **************************
-
-// endregion ************************** directives.gotpl **************************
-
 // region    **************************** field.gotpl *****************************
 
 func (ec *executionContext) _Pagination_page(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -32,28 +28,22 @@ func (ec *executionContext) _Pagination_page(ctx context.Context, field graphql.
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_page,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_page(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.Page, nil
 		},
 		nil,
-		ec.marshalNInt2int,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_page(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Int does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Int")
 }
 
 func (ec *executionContext) _Pagination_totalPages(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -61,28 +51,22 @@ func (ec *executionContext) _Pagination_totalPages(ctx context.Context, field gr
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_totalPages,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_totalPages(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.TotalPages, nil
 		},
 		nil,
-		ec.marshalNInt2int,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_totalPages(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Int does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Int")
 }
 
 func (ec *executionContext) _Pagination_totalItems(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -90,28 +74,22 @@ func (ec *executionContext) _Pagination_totalItems(ctx context.Context, field gr
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_totalItems,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_totalItems(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.TotalItems, nil
 		},
 		nil,
-		ec.marshalNInt2int,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_totalItems(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Int does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Int")
 }
 
 func (ec *executionContext) _Pagination_perPage(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -119,28 +97,22 @@ func (ec *executionContext) _Pagination_perPage(ctx context.Context, field graph
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_perPage,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_perPage(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.PerPage, nil
 		},
 		nil,
-		ec.marshalNInt2int,
+		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
+			return ec.marshalNInt2int(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_perPage(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Int does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Int")
 }
 
 func (ec *executionContext) _Pagination_hasNext(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -148,28 +120,22 @@ func (ec *executionContext) _Pagination_hasNext(ctx context.Context, field graph
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_hasNext,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_hasNext(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.HasNext, nil
 		},
 		nil,
-		ec.marshalNBoolean2bool,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_hasNext(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Boolean does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Boolean")
 }
 
 func (ec *executionContext) _Pagination_hasPrevious(ctx context.Context, field graphql.CollectedField, obj *model.Pagination) (ret graphql.Marshaler) {
@@ -177,28 +143,22 @@ func (ec *executionContext) _Pagination_hasPrevious(ctx context.Context, field g
 		ctx,
 		ec.OperationContext,
 		field,
-		ec.fieldContext_Pagination_hasPrevious,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Pagination_hasPrevious(ctx, field)
+		},
 		func(ctx context.Context) (any, error) {
 			return obj.HasPrevious, nil
 		},
 		nil,
-		ec.marshalNBoolean2bool,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
 		true,
 		true,
 	)
 }
-
 func (ec *executionContext) fieldContext_Pagination_hasPrevious(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Pagination",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Boolean does not have child fields")
-		},
-	}
-	return fc, nil
+	return graphql.NewScalarFieldContext("Pagination", field, false, false, "Boolean")
 }
 
 // endregion **************************** field.gotpl *****************************
@@ -207,6 +167,10 @@ func (ec *executionContext) fieldContext_Pagination_hasPrevious(_ context.Contex
 
 func (ec *executionContext) unmarshalInputExtraParams(ctx context.Context, obj any) (model.ExtraParams, error) {
 	var it model.ExtraParams
+	if obj == nil {
+		return it, nil
+	}
+
 	asMap := map[string]any{}
 	for k, v := range obj.(map[string]any) {
 		asMap[k] = v
@@ -235,12 +199,27 @@ func (ec *executionContext) unmarshalInputExtraParams(ctx context.Context, obj a
 			it.Value = data
 		}
 	}
-
 	return it, nil
+}
+
+// UnmarshalExtraParams unmarshals raw into the ExtraParams input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalExtraParams(ctx context.Context, raw any) (model.ExtraParams, error) {
+	var out model.ExtraParams
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ExtraParams", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputFilter(ctx context.Context, obj any) (model.Filter, error) {
 	var it model.Filter
+	if obj == nil {
+		return it, nil
+	}
+
 	asMap := map[string]any{}
 	for k, v := range obj.(map[string]any) {
 		asMap[k] = v
@@ -269,12 +248,27 @@ func (ec *executionContext) unmarshalInputFilter(ctx context.Context, obj any) (
 			it.Value = data
 		}
 	}
-
 	return it, nil
+}
+
+// UnmarshalFilter unmarshals raw into the Filter input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalFilter(ctx context.Context, raw any) (model.Filter, error) {
+	var out model.Filter
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "Filter", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputQueryOption(ctx context.Context, obj any) (model.QueryOption, error) {
 	var it model.QueryOption
+	if obj == nil {
+		return it, nil
+	}
+
 	asMap := map[string]any{}
 	for k, v := range obj.(map[string]any) {
 		asMap[k] = v
@@ -317,22 +311,33 @@ func (ec *executionContext) unmarshalInputQueryOption(ctx context.Context, obj a
 			it.Order = data
 		case "filter":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("filter"))
-			data, err := ec.unmarshalOFilter2ᚕorchidᚑstarterᚋinternalᚋcommonᚋmodelᚐFilter(ctx, v)
+			data, err := ec.unmarshalOFilter2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐFilter(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Filter = data
 		case "extraParams":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("extraParams"))
-			data, err := ec.unmarshalOExtraParams2ᚕorchidᚑstarterᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx, v)
+			data, err := ec.unmarshalOExtraParams2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.ExtraParams = data
 		}
 	}
-
 	return it, nil
+}
+
+// UnmarshalQueryOption unmarshals raw into the QueryOption input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalQueryOption(ctx context.Context, raw any) (model.QueryOption, error) {
+	var out model.QueryOption
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "QueryOption", raw, &out)
+	return out, err
 }
 
 // endregion **************************** input.gotpl *****************************
@@ -349,7 +354,7 @@ func (ec *executionContext) _Pagination(ctx context.Context, sel ast.SelectionSe
 	fields := graphql.CollectFields(ec.OperationContext, sel, paginationImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferred := make(map[string]*graphql.FieldSet)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -393,15 +398,9 @@ func (ec *executionContext) _Pagination(ctx context.Context, sel ast.SelectionSe
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.deferred, int32(len(deferred)))
-
-	for label, dfs := range deferred {
-		ec.processDeferredGroup(graphql.DeferredGroup{
-			Label:    label,
-			Path:     graphql.GetPath(ctx),
-			FieldSet: dfs,
-			Context:  ctx,
-		})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
 	}
 
 	return out
@@ -429,22 +428,21 @@ func (ec *executionContext) marshalOAny2interface(ctx context.Context, sel ast.S
 	return res
 }
 
-func (ec *executionContext) unmarshalOExtraParams2orchidᚑstarterᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx context.Context, v any) (model.ExtraParams, error) {
+func (ec *executionContext) unmarshalOExtraParams2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx context.Context, v any) (model.ExtraParams, error) {
 	res, err := ec.unmarshalInputExtraParams(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOExtraParams2ᚕorchidᚑstarterᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx context.Context, v any) ([]model.ExtraParams, error) {
+func (ec *executionContext) unmarshalOExtraParams2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx context.Context, v any) ([]model.ExtraParams, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var vSlice []any
-	vSlice = graphql.CoerceList(v)
+	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]model.ExtraParams, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalOExtraParams2orchidᚑstarterᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx, vSlice[i])
+		res[i], err = ec.unmarshalOExtraParams2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐExtraParams(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -452,22 +450,21 @@ func (ec *executionContext) unmarshalOExtraParams2ᚕorchidᚑstarterᚋinternal
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOFilter2orchidᚑstarterᚋinternalᚋcommonᚋmodelᚐFilter(ctx context.Context, v any) (model.Filter, error) {
+func (ec *executionContext) unmarshalOFilter2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐFilter(ctx context.Context, v any) (model.Filter, error) {
 	res, err := ec.unmarshalInputFilter(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOFilter2ᚕorchidᚑstarterᚋinternalᚋcommonᚋmodelᚐFilter(ctx context.Context, v any) ([]model.Filter, error) {
+func (ec *executionContext) unmarshalOFilter2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐFilter(ctx context.Context, v any) ([]model.Filter, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var vSlice []any
-	vSlice = graphql.CoerceList(v)
+	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]model.Filter, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalOFilter2orchidᚑstarterᚋinternalᚋcommonᚋmodelᚐFilter(ctx, vSlice[i])
+		res[i], err = ec.unmarshalOFilter2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋinternalᚋcommonᚋmodelᚐFilter(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}

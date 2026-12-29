@@ -4,10 +4,9 @@ package generated
 
 import (
 	"context"
-	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
-	"sync"
 
 	"github.com/99designs/gqlgen/graphql"
+	"github.com/orchid-craft/orchid-payment-service/gql/graph/model"
 	"github.com/vektah/gqlparser/v2/ast"
 )
 
@@ -18,10 +17,6 @@ import (
 // region    ***************************** args.gotpl *****************************
 
 // endregion ***************************** args.gotpl *****************************
-
-// region    ************************** directives.gotpl **************************
-
-// endregion ************************** directives.gotpl **************************
 
 // region    **************************** field.gotpl *****************************
 
@@ -41,47 +36,46 @@ import (
 
 // region    ***************************** type.gotpl *****************************
 
-func (ec *executionContext) unmarshalNBuyerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx context.Context, v any) (model.BuyerRoles, error) {
+func (ec *executionContext) unmarshalNBuyerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx context.Context, v any) (model.BuyerRoles, error) {
 	var res model.BuyerRoles
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNBuyerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx context.Context, sel ast.SelectionSet, v model.BuyerRoles) graphql.Marshaler {
+func (ec *executionContext) marshalNBuyerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx context.Context, sel ast.SelectionSet, v model.BuyerRoles) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNOrigin2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOrigin(ctx context.Context, v any) (model.Origin, error) {
+func (ec *executionContext) unmarshalNOrigin2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOrigin(ctx context.Context, v any) (model.Origin, error) {
 	var res model.Origin
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNOrigin2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOrigin(ctx context.Context, sel ast.SelectionSet, v model.Origin) graphql.Marshaler {
+func (ec *executionContext) marshalNOrigin2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOrigin(ctx context.Context, sel ast.SelectionSet, v model.Origin) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNSellerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx context.Context, v any) (model.SellerRoles, error) {
+func (ec *executionContext) unmarshalNSellerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx context.Context, v any) (model.SellerRoles, error) {
 	var res model.SellerRoles
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNSellerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx context.Context, sel ast.SelectionSet, v model.SellerRoles) graphql.Marshaler {
+func (ec *executionContext) marshalNSellerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx context.Context, sel ast.SelectionSet, v model.SellerRoles) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalOBuyerRoles2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRolesᚄ(ctx context.Context, v any) ([]model.BuyerRoles, error) {
+func (ec *executionContext) unmarshalOBuyerRoles2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRolesᚄ(ctx context.Context, v any) ([]model.BuyerRoles, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var vSlice []any
-	vSlice = graphql.CoerceList(v)
+	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]model.BuyerRoles, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNBuyerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNBuyerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -89,43 +83,15 @@ func (ec *executionContext) unmarshalOBuyerRoles2ᚕorchidᚑstarterᚋgqlᚋgra
 	return res, nil
 }
 
-func (ec *executionContext) marshalOBuyerRoles2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRolesᚄ(ctx context.Context, sel ast.SelectionSet, v []model.BuyerRoles) graphql.Marshaler {
+func (ec *executionContext) marshalOBuyerRoles2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRolesᚄ(ctx context.Context, sel ast.SelectionSet, v []model.BuyerRoles) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
-	ret := make(graphql.Array, len(v))
-	var wg sync.WaitGroup
-	isLen1 := len(v) == 1
-	if !isLen1 {
-		wg.Add(len(v))
-	}
-	for i := range v {
-		i := i
-		fc := &graphql.FieldContext{
-			Index:  &i,
-			Result: &v[i],
-		}
-		ctx := graphql.WithFieldContext(ctx, fc)
-		f := func(i int) {
-			defer func() {
-				if r := recover(); r != nil {
-					ec.Error(ctx, ec.Recover(ctx, r))
-					ret = nil
-				}
-			}()
-			if !isLen1 {
-				defer wg.Done()
-			}
-			ret[i] = ec.marshalNBuyerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx, sel, v[i])
-		}
-		if isLen1 {
-			f(i)
-		} else {
-			go f(i)
-		}
-
-	}
-	wg.Wait()
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNBuyerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐBuyerRoles(ctx, sel, v[i])
+	})
 
 	for _, e := range ret {
 		if e == graphql.Null {
@@ -136,17 +102,16 @@ func (ec *executionContext) marshalOBuyerRoles2ᚕorchidᚑstarterᚋgqlᚋgraph
 	return ret
 }
 
-func (ec *executionContext) unmarshalOOrigin2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOriginᚄ(ctx context.Context, v any) ([]model.Origin, error) {
+func (ec *executionContext) unmarshalOOrigin2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOriginᚄ(ctx context.Context, v any) ([]model.Origin, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var vSlice []any
-	vSlice = graphql.CoerceList(v)
+	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]model.Origin, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNOrigin2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOrigin(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNOrigin2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOrigin(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -154,43 +119,15 @@ func (ec *executionContext) unmarshalOOrigin2ᚕorchidᚑstarterᚋgqlᚋgraph�
 	return res, nil
 }
 
-func (ec *executionContext) marshalOOrigin2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOriginᚄ(ctx context.Context, sel ast.SelectionSet, v []model.Origin) graphql.Marshaler {
+func (ec *executionContext) marshalOOrigin2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOriginᚄ(ctx context.Context, sel ast.SelectionSet, v []model.Origin) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
-	ret := make(graphql.Array, len(v))
-	var wg sync.WaitGroup
-	isLen1 := len(v) == 1
-	if !isLen1 {
-		wg.Add(len(v))
-	}
-	for i := range v {
-		i := i
-		fc := &graphql.FieldContext{
-			Index:  &i,
-			Result: &v[i],
-		}
-		ctx := graphql.WithFieldContext(ctx, fc)
-		f := func(i int) {
-			defer func() {
-				if r := recover(); r != nil {
-					ec.Error(ctx, ec.Recover(ctx, r))
-					ret = nil
-				}
-			}()
-			if !isLen1 {
-				defer wg.Done()
-			}
-			ret[i] = ec.marshalNOrigin2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐOrigin(ctx, sel, v[i])
-		}
-		if isLen1 {
-			f(i)
-		} else {
-			go f(i)
-		}
-
-	}
-	wg.Wait()
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNOrigin2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐOrigin(ctx, sel, v[i])
+	})
 
 	for _, e := range ret {
 		if e == graphql.Null {
@@ -201,17 +138,16 @@ func (ec *executionContext) marshalOOrigin2ᚕorchidᚑstarterᚋgqlᚋgraphᚋm
 	return ret
 }
 
-func (ec *executionContext) unmarshalOSellerRoles2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRolesᚄ(ctx context.Context, v any) ([]model.SellerRoles, error) {
+func (ec *executionContext) unmarshalOSellerRoles2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRolesᚄ(ctx context.Context, v any) ([]model.SellerRoles, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var vSlice []any
-	vSlice = graphql.CoerceList(v)
+	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]model.SellerRoles, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNSellerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNSellerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -219,43 +155,15 @@ func (ec *executionContext) unmarshalOSellerRoles2ᚕorchidᚑstarterᚋgqlᚋgr
 	return res, nil
 }
 
-func (ec *executionContext) marshalOSellerRoles2ᚕorchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRolesᚄ(ctx context.Context, sel ast.SelectionSet, v []model.SellerRoles) graphql.Marshaler {
+func (ec *executionContext) marshalOSellerRoles2ᚕgithubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRolesᚄ(ctx context.Context, sel ast.SelectionSet, v []model.SellerRoles) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
-	ret := make(graphql.Array, len(v))
-	var wg sync.WaitGroup
-	isLen1 := len(v) == 1
-	if !isLen1 {
-		wg.Add(len(v))
-	}
-	for i := range v {
-		i := i
-		fc := &graphql.FieldContext{
-			Index:  &i,
-			Result: &v[i],
-		}
-		ctx := graphql.WithFieldContext(ctx, fc)
-		f := func(i int) {
-			defer func() {
-				if r := recover(); r != nil {
-					ec.Error(ctx, ec.Recover(ctx, r))
-					ret = nil
-				}
-			}()
-			if !isLen1 {
-				defer wg.Done()
-			}
-			ret[i] = ec.marshalNSellerRoles2orchidᚑstarterᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx, sel, v[i])
-		}
-		if isLen1 {
-			f(i)
-		} else {
-			go f(i)
-		}
-
-	}
-	wg.Wait()
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+		fc := graphql.GetFieldContext(ctx)
+		fc.Result = &v[i]
+		return ec.marshalNSellerRoles2githubᚗcomᚋorchidᚑcraftᚋorchidᚑpaymentᚑserviceᚋgqlᚋgraphᚋmodelᚐSellerRoles(ctx, sel, v[i])
+	})
 
 	for _, e := range ret {
 		if e == graphql.Null {
