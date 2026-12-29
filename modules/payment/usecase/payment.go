@@ -14,11 +14,6 @@ import (
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/repository"
 )
 
-var (
-	ErrNotFound            = repository.ErrNotFound
-	ErrIdempotencyConflict = errors.New("idempotency key already used with different request")
-)
-
 type CreatePaymentCommand struct {
 	InvoiceID      string               `json:"invoice_id"`
 	InvoiceNumber  string               `json:"invoice_number"`
@@ -59,7 +54,7 @@ func (u *PaymentUsecase) Create(
 	cmd CreatePaymentCommand,
 ) (*CreatePaymentResult, error) {
 	if cmd.InvoiceID == "" || cmd.Amount <= 0 {
-		return nil, fmt.Errorf("invoice_id and positive amount are required")
+		return nil, ErrInvoiceAmountRequired
 	}
 	if err := cmd.Method.Validate(); err != nil {
 		return nil, err
@@ -69,10 +64,10 @@ func (u *PaymentUsecase) Create(
 	}
 	cmd.Currency = strings.ToUpper(cmd.Currency)
 	if len(cmd.Currency) != 3 {
-		return nil, fmt.Errorf("currency must be a three-letter code")
+		return nil, ErrCurrencyInvalid
 	}
 	if cmd.IdempotencyKey == "" {
-		return nil, fmt.Errorf("idempotency_key is required")
+		return nil, ErrIdempotencyKeyRequired
 	}
 
 	if existing, err := u.store.GetPaymentByInvoiceID(ctx, cmd.InvoiceID); err == nil {
@@ -231,7 +226,7 @@ func (u *PaymentUsecase) HandleWebhook(
 		return err
 	}
 	if event.Amount != attemptAmount(ctx, u.store, attempt) {
-		return fmt.Errorf("webhook amount mismatch")
+		return ErrWebhookAmountMismatch
 	}
 
 	paymentForValidation, err := u.store.GetPaymentByID(ctx, attempt.PaymentID)
@@ -240,10 +235,10 @@ func (u *PaymentUsecase) HandleWebhook(
 	}
 	if event.Currency != "" &&
 		!strings.EqualFold(event.Currency, paymentForValidation.Currency) {
-		return fmt.Errorf("webhook currency mismatch")
+		return ErrWebhookCurrencyMismatch
 	}
 	if event.PaymentID != "" && event.PaymentID != attempt.PaymentID {
-		return fmt.Errorf("webhook payment mismatch")
+		return ErrWebhookPaymentMismatch
 	}
 
 	inserted, err := u.store.SaveWebhookEvent(ctx, event)

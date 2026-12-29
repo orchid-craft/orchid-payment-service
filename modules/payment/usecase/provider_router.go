@@ -20,7 +20,7 @@ func NewProviderRouter(
 	routes map[domain.PaymentMethod]ProviderName,
 ) (*ProviderRouter, error) {
 	if len(routes) == 0 {
-		return nil, fmt.Errorf("at least one payment method route must be configured")
+		return nil, ErrNoPaymentRouteConfigured
 	}
 
 	providerCopy := make(map[ProviderName]port.Provider, len(providers))

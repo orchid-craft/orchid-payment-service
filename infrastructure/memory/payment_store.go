@@ -2,7 +2,6 @@ package memory
 
 import (
 	"context"
-	"fmt"
 	"sync"
 
 	"github.com/orchid-craft/orchid-payment-service/modules/payment/domain"
@@ -34,7 +33,7 @@ func (s *PaymentStore) CreatePayment(_ context.Context, p *domain.Payment) error
 	defer s.mu.Unlock()
 
 	if _, ok := s.invoiceIndex[p.InvoiceID]; ok {
-		return fmt.Errorf("payment for invoice already exists")
+		return ErrPaymentAlreadyExists
 	}
 
 	cp := *p
@@ -87,7 +86,7 @@ func (s *PaymentStore) CreateAttempt(
 	}
 	for _, v := range s.attempts {
 		if v.IdempotencyKey == a.IdempotencyKey {
-			return fmt.Errorf("attempt idempotency key already exists")
+			return ErrAttemptIdempotencyKeyExists
 		}
 	}
 

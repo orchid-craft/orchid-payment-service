@@ -1,14 +1,9 @@
 package security
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/golang-jwt/jwt/v5"
-)
-
-var (
-	ErrInvalidSigningMethod = errors.New("invalid signing method")
 )
 
 type TokenOption func(*jwt.Token)

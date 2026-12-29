@@ -2,7 +2,6 @@ package rabbitmq
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"sync"
 
@@ -104,7 +103,7 @@ func (p *Publisher) Publish(ctx context.Context, exchange, routingKey string, ki
 	p.mu.Lock()
 	if p.closed {
 		p.mu.Unlock()
-		return errors.New("publisher already closed")
+		return ErrPublisherClosed
 	}
 
 	p.wg.Add(1)
@@ -152,7 +151,7 @@ func (p *Publisher) PublishQueue(ctx context.Context, queue string, msg Publishi
 	p.mu.Lock()
 	if p.closed {
 		p.mu.Unlock()
-		return errors.New("publisher already closed")
+		return ErrPublisherClosed
 	}
 
 	p.wg.Add(1)

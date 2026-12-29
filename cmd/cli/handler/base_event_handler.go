@@ -14,8 +14,6 @@ import (
 	"github.com/yudhiana/logos"
 )
 
-var ErrNoHandlerRegistered = errors.New("no handler registered event type")
-
 // BaseEventHandler provides common functionality for all event handlers
 type BaseEventHandler struct {
 	di       *container.DirectInjection
