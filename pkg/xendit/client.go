@@ -21,27 +21,31 @@ const (
 	defaultHTTPTimeout = 15 * time.Second
 )
 
-var defaultVAChannels = []string{
-	"BCA_VIRTUAL_ACCOUNT",
-	"BNI_VIRTUAL_ACCOUNT",
-	"BRI_VIRTUAL_ACCOUNT",
-	"MANDIRI_VIRTUAL_ACCOUNT",
-	"PERMATA_VIRTUAL_ACCOUNT",
-	"CIMB_VIRTUAL_ACCOUNT",
-	"BSI_VIRTUAL_ACCOUNT",
-	"BJB_VIRTUAL_ACCOUNT",
-	"BNC_VIRTUAL_ACCOUNT",
-	"BSS_VIRTUAL_ACCOUNT",
-	"MUAMALAT_VIRTUAL_ACCOUNT",
-	"HANA_VIRTUAL_ACCOUNT",
+func defaultVAChannels() []string {
+	return []string{
+		"BCA_VIRTUAL_ACCOUNT",
+		"BNI_VIRTUAL_ACCOUNT",
+		"BRI_VIRTUAL_ACCOUNT",
+		"MANDIRI_VIRTUAL_ACCOUNT",
+		"PERMATA_VIRTUAL_ACCOUNT",
+		"CIMB_VIRTUAL_ACCOUNT",
+		"BSI_VIRTUAL_ACCOUNT",
+		"BJB_VIRTUAL_ACCOUNT",
+		"BNC_VIRTUAL_ACCOUNT",
+		"BSS_VIRTUAL_ACCOUNT",
+		"MUAMALAT_VIRTUAL_ACCOUNT",
+		"HANA_VIRTUAL_ACCOUNT",
+	}
 }
 
-var defaultEWalletChannels = []string{
-	"OVO",
-	"DANA",
-	"GOPAY",
-	"SHOPEEPAY",
-	"LINKAJA",
+func defaultEWalletChannels() []string {
+	return []string{
+		"OVO",
+		"DANA",
+		"GOPAY",
+		"SHOPEEPAY",
+		"LINKAJA",
+	}
 }
 
 type httpGateway struct {
@@ -190,19 +194,19 @@ func (g *httpGateway) channelsFor(
 	case domain.PaymentMethodQRIS:
 		return []string{"QRIS"}, nil
 	case domain.PaymentMethodVA:
-		return append([]string(nil), defaultVAChannels...), nil
+		return defaultVAChannels(), nil
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
 		return []string{"CARDS"}, nil
 	case domain.PaymentMethodBPD:
 		// Xendit has no generic BPD channel; use its VA channel set as fallback.
-		return append([]string(nil), defaultVAChannels...), nil
+		return defaultVAChannels(), nil
 	case domain.PaymentMethodEWallet:
 		if strings.TrimSpace(g.cfg.EWalletChannel) == "" {
-			return append([]string(nil), defaultEWalletChannels...), nil
+			return defaultEWalletChannels(), nil
 		}
 		channels := normalizeChannels(strings.Split(g.cfg.EWalletChannel, ","))
 		if len(channels) == 0 {
-			return append([]string(nil), defaultEWalletChannels...), nil
+			return defaultEWalletChannels(), nil
 		}
 		return channels, nil
 	default:
