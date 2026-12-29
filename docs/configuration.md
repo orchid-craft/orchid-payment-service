@@ -19,10 +19,11 @@ Variabel aplikasi umum (port, host, MySQL/Redis/Elasticsearch/RabbitMQ, logger) 
 | `PAYMENT_ROUTE_KKI` | `xendit` | Provider KKI |
 | `PAYMENT_ROUTE_BPD` | `midtrans` | Provider BPD |
 | `PAYMENT_ROUTE_EWALLET` | `xendit` | Provider E-Wallet |
-| `XENDIT_SECRET_KEY` | kosong | Secret key Xendit (belum dipakai mock gateway) |
-| `XENDIT_CALLBACK_TOKEN` | fallback `XENDIT_MOCK_WEBHOOK_TOKEN` | Token verifikasi callback Xendit |
+| `XENDIT_SECRET_KEY` | kosong | Jika diisi, adapter memanggil Xendit Payment Session API; jika kosong memakai mock gateway |
+| `XENDIT_CALLBACK_TOKEN` | fallback `XENDIT_MOCK_WEBHOOK_TOKEN` | Token verifikasi header `x-callback-token` |
 | `XENDIT_BASE_URL` | `https://api.xendit.co` | Base URL API Xendit |
-| `XENDIT_EWALLET_CHANNEL` | `OVO` | Channel e-wallet default Xendit |
+| `XENDIT_COUNTRY` | `ID` | Negara transaksi untuk Payment Session |
+| `XENDIT_EWALLET_CHANNEL` | `OVO,DANA,GOPAY,SHOPEEPAY,LINKAJA` | Daftar channel e-wallet dipisah koma |
 | `XENDIT_MOCK_WEBHOOK_TOKEN` | `xendit-local-token` | Token webhook mock Xendit |
 | `MIDTRANS_MOCK_WEBHOOK_TOKEN` | `midtrans-local-token` | Token webhook mock Midtrans |
 | `DOKU_MOCK_WEBHOOK_TOKEN` | `doku-local-token` | Token webhook mock DOKU |

@@ -62,13 +62,22 @@ DTO vendor jangan diletakkan di domain atau port. Simpan di package adapter.
 
 ## Xendit adapter
 
-`pkg/xendit` memiliki struktur siap integrasi:
+`pkg/xendit` memiliki dua mode:
 
-- `provider.go`: implementasi `port.Provider` dan konfigurasi (`SecretKey`, `CallbackToken`, `BaseURL`, `EWalletChannel`).
-- `dto.go`: kontrak internal `gateway` dan payload webhook.
-- `mock.go`: implementasi `gateway` berbasis mock internal; belum memanggil API Xendit.
+- **Mock gateway** (`mock.go`): dipakai saat `XENDIT_SECRET_KEY` kosong untuk local development/test.
+- **HTTP gateway** (`client.go`): dipakai saat `XENDIT_SECRET_KEY` diisi; memanggil Xendit Payment Session API `POST /sessions` dan `GET /sessions/{id}` dengan Basic Auth (`secret_key:`).
 
-Untuk mengganti mock dengan API nyata, buat implementasi `gateway` baru (mis. `client.go`) yang memanggil `BaseURL` dengan `SecretKey`, lalu ubah `New` agar memilih gateway tersebut. Kontrak domain, usecase, dan delivery tidak perlu berubah.
+Mapping method ke `allowed_payment_channels`:
+
+| Method | Channel Xendit |
+|---|---|
+| `QRIS` | `QRIS` |
+| `VA` | `BCA_VIRTUAL_ACCOUNT`, `BNI_VIRTUAL_ACCOUNT`, `BRI_VIRTUAL_ACCOUNT`, `MANDIRI_VIRTUAL_ACCOUNT`, `PERMATA_VIRTUAL_ACCOUNT`, dll |
+| `CC`, `KKI` | `CARDS` |
+| `EWALLET` | dari `XENDIT_EWALLET_CHANNEL` (default `OVO,DANA,GOPAY,SHOPEEPAY,LINKAJA`) |
+| `BPD` | fallback ke channel VA (Xendit tidak punya channel BPD generik) |
+
+`CreatePayment` membuat Payment Session mode `PAYMENT_LINK` dan mengembalikan `payment_session_id` sebagai provider reference serta `payment_link_url` sebagai payment URL. `GetPayment` membaca `GET /sessions/{id}`. Webhook memverifikasi header `x-callback-token` dan memproses event `payment_session.completed` / `payment_session.expired`.
 
 ## Replace mock with real integration
 

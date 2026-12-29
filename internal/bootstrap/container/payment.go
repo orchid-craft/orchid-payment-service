@@ -73,9 +73,13 @@ func NewDefaultPaymentDependencies() (*PaymentDependencies, error) {
 					"XENDIT_BASE_URL",
 					"https://api.xendit.co",
 				),
+				Country: common.GetEnvWithDefault(
+					"XENDIT_COUNTRY",
+					"ID",
+				),
 				EWalletChannel: common.GetEnvWithDefault(
 					"XENDIT_EWALLET_CHANNEL",
-					"OVO",
+					"OVO,DANA,GOPAY,SHOPEEPAY,LINKAJA",
 				),
 			},
 		),

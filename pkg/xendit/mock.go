@@ -23,10 +23,10 @@ func newMockGateway(cfg Config) *mockGateway {
 	return &mockGateway{cfg: cfg}
 }
 
-func (g *mockGateway) CreateCharge(
+func (g *mockGateway) CreatePayment(
 	_ context.Context,
-	req chargeRequest,
-) (*chargeResponse, error) {
+	req paymentRequest,
+) (*paymentResponse, error) {
 	if req.PaymentID == "" || req.AttemptID == "" || req.Amount <= 0 {
 		return nil, fmt.Errorf("invalid xendit mock create payment request")
 	}
@@ -36,7 +36,7 @@ func (g *mockGateway) CreateCharge(
 
 	expiry := req.ExpiresAt
 	ref := referencePrefix + "-" + strings.ToUpper(req.AttemptID)
-	response := &chargeResponse{
+	response := &paymentResponse{
 		ID:        ref,
 		Status:    "PENDING",
 		ExpiresAt: &expiry,
@@ -44,7 +44,7 @@ func (g *mockGateway) CreateCharge(
 
 	switch req.Method {
 	case domain.PaymentMethodQRIS:
-		response.CheckoutURL = mockCheckoutBaseURL + "/checkout/" + req.AttemptID
+		response.PaymentURL = mockCheckoutBaseURL + "/checkout/" + req.AttemptID
 		response.QRCode = "MOCKQR|xendit|" + ref + "|" + fmt.Sprint(req.Amount)
 	case domain.PaymentMethodVA, domain.PaymentMethodBPD:
 		sum := sha256.Sum256([]byte("xendit:" + req.AttemptID))
@@ -58,11 +58,11 @@ func (g *mockGateway) CreateCharge(
 			virtualAccountTag,
 			accountHash,
 		)
-		response.CheckoutURL = mockCheckoutBaseURL + "/va/" + req.AttemptID
+		response.PaymentURL = mockCheckoutBaseURL + "/va/" + req.AttemptID
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
-		response.CheckoutURL = mockCheckoutBaseURL + "/card/" + req.AttemptID
+		response.PaymentURL = mockCheckoutBaseURL + "/card/" + req.AttemptID
 	case domain.PaymentMethodEWallet:
-		response.CheckoutURL = mockCheckoutBaseURL + "/ewallet/" + req.AttemptID
+		response.PaymentURL = mockCheckoutBaseURL + "/ewallet/" + req.AttemptID
 	default:
 		return nil, fmt.Errorf("unsupported payment method %q", req.Method)
 	}
@@ -70,10 +70,10 @@ func (g *mockGateway) CreateCharge(
 	return response, nil
 }
 
-func (g *mockGateway) GetCharge(
+func (g *mockGateway) GetPayment(
 	_ context.Context,
 	chargeID string,
-) (*chargeResponse, error) {
+) (*paymentResponse, error) {
 	if chargeID == "" {
 		return nil, fmt.Errorf("provider reference is required")
 	}
@@ -81,7 +81,7 @@ func (g *mockGateway) GetCharge(
 		return nil, fmt.Errorf("provider reference does not belong to xendit")
 	}
 
-	return &chargeResponse{
+	return &paymentResponse{
 		ID:     chargeID,
 		Status: "PENDING",
 	}, nil
