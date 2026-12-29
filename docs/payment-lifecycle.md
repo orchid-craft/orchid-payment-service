@@ -50,6 +50,8 @@ Attempt:
 
 ## Webhook processing
 
+Alur end-to-end khusus Xendit dijelaskan di [`xendit-end-to-end.md`](xendit-end-to-end.md).
+
 ```text
 POST /webhooks/{provider}
        |
@@ -72,7 +74,7 @@ Save event (dedupe provider + event_id)
 Update attempt -> Update payment aggregate
 ```
 
-Mock adapter hanya menerima status terminal `SUCCEEDED`, `FAILED`, `EXPIRED`, `CANCELLED`.
+Mock adapter hanya menerima status terminal `SUCCEEDED`, `FAILED`, `EXPIRED`, `CANCELLED`. Xendit mode HTTP memproses event resmi `payment_session.completed` / `payment_session.expired` dan memverifikasi header `x-callback-token`.
 
 ## Production transition rules
 

@@ -6,7 +6,8 @@ Dokumen ini membedakan fitur yang tersedia dari pekerjaan yang masih diperlukan.
 
 | Area | Current state |
 |---|---|
-| Xendit/Midtrans/DOKU | Mock adapters memakai `mockkit` |
+| Xendit | Payment Session API (`/sessions`) saat `XENDIT_SECRET_KEY` diisi; fallback mock lokal saat kosong |
+| Midtrans/DOKU | Mock adapters memakai `mockkit` |
 | Generic mock | Tersedia |
 | Provider routing | Satu provider per method saat startup |
 | Payment create/read | Tersedia |
@@ -17,8 +18,8 @@ Dokumen ini membedakan fitur yang tersedia dari pekerjaan yang masih diperlukan.
 | Retry/second attempt endpoint | Belum ada |
 | Reconciliation worker | Belum ada |
 | Refund use case | Belum ada |
-| Real provider API calls | Tidak ada |
-| Real webhook signature verification | Tidak ada |
+| Real provider API calls | Xendit Payment Session API tersedia; Midtrans/DOKU belum |
+| Real webhook verification | Xendit `x-callback-token`; Midtrans/DOKU masih token mock |
 | API authentication/rate limit | Belum ada |
 | Production observability | Belum ada |
 

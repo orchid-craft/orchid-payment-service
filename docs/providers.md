@@ -9,7 +9,7 @@
 | `doku` | `pkg/doku` | `X-DOKU-Mock-Signature` | `dku-` |
 | `mock` | `pkg/mock` | `X-Mock-Token` | `mock-` |
 
-Header tersebut hanya konvensi lokal, bukan spesifikasi autentikasi callback resmi provider.
+Header dan prefix reference pada tabel tersebut adalah konvensi mode mock. Pada mode HTTP Xendit, `provider_reference` adalah `payment_session_id`, `payment_url` adalah `payment_link_url`, dan header webhook yang diverifikasi adalah `x-callback-token` (fallback `X-Xendit-Callback-Token` untuk mock).
 
 ## Shared contract
 
@@ -78,6 +78,8 @@ Mapping method ke `allowed_payment_channels`:
 | `BPD` | fallback ke channel VA (Xendit tidak punya channel BPD generik) |
 
 `CreatePayment` membuat Payment Session mode `PAYMENT_LINK` dan mengembalikan `payment_session_id` sebagai provider reference serta `payment_link_url` sebagai payment URL. `GetPayment` membaca `GET /sessions/{id}`. Webhook memverifikasi header `x-callback-token` dan memproses event `payment_session.completed` / `payment_session.expired`.
+
+Detail topologi, urutan registrasi, dan alur end-to-end ada di [`xendit-end-to-end.md`](xendit-end-to-end.md).
 
 ## Replace mock with real integration
 

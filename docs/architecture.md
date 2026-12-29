@@ -55,8 +55,10 @@ Use case tidak boleh mengimpor `pkg/xendit`, `midtrans`, atau `doku`.
 5. Router memilih satu provider berdasarkan payment method.
 6. Use case membuat payment dan attempt.
 7. Use case memanggil `Provider.CreatePayment`.
-8. Adapter mock mengembalikan provider reference dan instruksi pembayaran.
+8. Adapter mengembalikan provider reference dan instruksi pembayaran (Xendit mode HTTP: `payment_session_id` dan `payment_link_url`; mode mock: reference/URL lokal).
 9. Use case menyimpan hasil dan mengembalikan payment + attempt.
+
+Detail alur Xendit ada di [`xendit-end-to-end.md`](xendit-end-to-end.md).
 
 ## Webhook flow
 
@@ -101,9 +103,9 @@ Untuk webhook, simpan event inbox, deduplikasi, dan perubahan status dalam satu 
 
 | Area | Sekarang | Target produksi |
 |---|---|---|
-| Provider | Mock adapters | API resmi per vendor |
+| Provider | Xendit HTTP Payment Session API + fallback mock; Midtrans/DOKU mock | API resmi per vendor |
 | Persistence | In-memory | MySQL repository |
-| Webhook auth | Token mock | Signature/token resmi |
+| Webhook auth | Xendit `x-callback-token`; provider lain token mock | Signature/token resmi |
 | Dedupe | In-memory | Unique inbox key di DB |
 | Retry | Belum ada | Controlled retry + reconciliation |
 | API security | Belum ada auth | Authentication/authorization |

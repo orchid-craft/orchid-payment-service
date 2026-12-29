@@ -157,6 +157,7 @@ Lihat [`.env.example`](.env.example) dan [`config/payment.example.yaml`](config/
 - [Peta struktur project](docs/project-structure.md)
 - [Arsitektur dan dependency direction](docs/architecture.md)
 - [Lifecycle payment dan status](docs/payment-lifecycle.md)
+- [Alur end-to-end payment dengan Xendit](docs/xendit-end-to-end.md)
 - [Provider adapter dan mock behavior](docs/providers.md)
 - [HTTP API dan contoh request](docs/api.md)
 - [Konfigurasi](docs/configuration.md)
@@ -175,4 +176,4 @@ go build ./...
 
 ## Batasan dan pekerjaan sebelum production
 
-Implementasi ini belum production-ready. Persistence masih in-memory, validasi webhook bukan signature resmi provider, belum ada retry/reconciliation worker, belum ada authentication/authorization API, dan skema SQL belum dihubungkan ke repository MySQL. Daftar rinci dan rekomendasi urutan pengerjaan ada di [`docs/limitations.md`](docs/limitations.md).
+Implementasi ini belum production-ready. Persistence masih in-memory, validasi webhook Xendit memakai header `x-callback-token` resmi sedangkan provider lain masih token mock, belum ada retry/reconciliation worker, belum ada authentication/authorization API, dan skema SQL belum dihubungkan ke repository MySQL. Daftar rinci dan rekomendasi urutan pengerjaan ada di [`docs/limitations.md`](docs/limitations.md).
