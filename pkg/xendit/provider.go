@@ -19,7 +19,7 @@ const (
 	defaultCallbackToken = "local-mock-token"
 	defaultBaseURL       = "https://api.xendit.co"
 	defaultCountry       = "ID"
-	defaultMockEWallet   = "OVO"
+	defaultMockEWallet   = channelOVO
 	callbackTokenHeader  = "X-Xendit-Callback-Token"
 	realCallbackHeader   = "x-callback-token"
 )

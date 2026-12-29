@@ -16,35 +16,56 @@ import (
 )
 
 const (
-	sessionsPath       = "/sessions"
-	maxResponseBytes   = 1 << 20
-	defaultHTTPTimeout = 15 * time.Second
+	sessionsPath           = "/sessions"
+	maxResponseBytes       = 1 << 20
+	defaultHTTPTimeout     = 15 * time.Second
+	sessionTypePay         = "PAY"
+	sessionModePaymentLink = "PAYMENT_LINK"
+	channelQRIS            = "QRIS"
+	channelCards           = "CARDS"
+	channelBCAVirtual      = "BCA_VIRTUAL_ACCOUNT"
+	channelBNIVirtual      = "BNI_VIRTUAL_ACCOUNT"
+	channelBRIVirtual      = "BRI_VIRTUAL_ACCOUNT"
+	channelMandiriVirtual  = "MANDIRI_VIRTUAL_ACCOUNT"
+	channelPermataVirtual  = "PERMATA_VIRTUAL_ACCOUNT"
+	channelCIMBVirtual     = "CIMB_VIRTUAL_ACCOUNT"
+	channelBSIVirtual      = "BSI_VIRTUAL_ACCOUNT"
+	channelBJBVirtual      = "BJB_VIRTUAL_ACCOUNT"
+	channelBNCVirtual      = "BNC_VIRTUAL_ACCOUNT"
+	channelBSSVirtual      = "BSS_VIRTUAL_ACCOUNT"
+	channelMuamalatVirtual = "MUAMALAT_VIRTUAL_ACCOUNT"
+	channelHANAVirtual     = "HANA_VIRTUAL_ACCOUNT"
+	channelOVO             = "OVO"
+	channelDANA            = "DANA"
+	channelGoPay           = "GOPAY"
+	channelShopeePay       = "SHOPEEPAY"
+	channelLinkAja         = "LINKAJA"
 )
 
 func defaultVAChannels() []string {
 	return []string{
-		"BCA_VIRTUAL_ACCOUNT",
-		"BNI_VIRTUAL_ACCOUNT",
-		"BRI_VIRTUAL_ACCOUNT",
-		"MANDIRI_VIRTUAL_ACCOUNT",
-		"PERMATA_VIRTUAL_ACCOUNT",
-		"CIMB_VIRTUAL_ACCOUNT",
-		"BSI_VIRTUAL_ACCOUNT",
-		"BJB_VIRTUAL_ACCOUNT",
-		"BNC_VIRTUAL_ACCOUNT",
-		"BSS_VIRTUAL_ACCOUNT",
-		"MUAMALAT_VIRTUAL_ACCOUNT",
-		"HANA_VIRTUAL_ACCOUNT",
+		channelBCAVirtual,
+		channelBNIVirtual,
+		channelBRIVirtual,
+		channelMandiriVirtual,
+		channelPermataVirtual,
+		channelCIMBVirtual,
+		channelBSIVirtual,
+		channelBJBVirtual,
+		channelBNCVirtual,
+		channelBSSVirtual,
+		channelMuamalatVirtual,
+		channelHANAVirtual,
 	}
 }
 
 func defaultEWalletChannels() []string {
 	return []string{
-		"OVO",
-		"DANA",
-		"GOPAY",
-		"SHOPEEPAY",
-		"LINKAJA",
+		channelOVO,
+		channelDANA,
+		channelGoPay,
+		channelShopeePay,
+		channelLinkAja,
 	}
 }
 
@@ -149,8 +170,8 @@ func (g *httpGateway) sessionRequest(
 
 	payload := createSessionRequest{
 		ReferenceID:            req.AttemptID,
-		SessionType:            "PAY",
-		Mode:                   "PAYMENT_LINK",
+		SessionType:            sessionTypePay,
+		Mode:                   sessionModePaymentLink,
 		Amount:                 req.Amount,
 		Currency:               currency,
 		Country:                country,
@@ -192,11 +213,11 @@ func (g *httpGateway) channelsFor(
 
 	switch method {
 	case domain.PaymentMethodQRIS:
-		return []string{"QRIS"}, nil
+		return []string{channelQRIS}, nil
 	case domain.PaymentMethodVA:
 		return defaultVAChannels(), nil
 	case domain.PaymentMethodCC, domain.PaymentMethodKKI:
-		return []string{"CARDS"}, nil
+		return []string{channelCards}, nil
 	case domain.PaymentMethodBPD:
 		// Xendit has no generic BPD channel; use its VA channel set as fallback.
 		return defaultVAChannels(), nil
