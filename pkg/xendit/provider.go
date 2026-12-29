@@ -15,13 +15,19 @@ import (
 )
 
 const (
-	providerName         = "xendit"
+	providerName = "xendit"
+)
+
+const (
 	defaultCallbackToken = "local-mock-token"
 	defaultBaseURL       = "https://api.xendit.co"
 	defaultCountry       = "ID"
 	defaultMockEWallet   = channelOVO
-	callbackTokenHeader  = "X-Xendit-Callback-Token"
-	realCallbackHeader   = "x-callback-token"
+)
+
+const (
+	callbackTokenHeader = "X-Xendit-Callback-Token"
+	realCallbackHeader  = "x-callback-token"
 )
 
 type Provider struct {

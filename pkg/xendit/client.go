@@ -16,13 +16,22 @@ import (
 )
 
 const (
-	sessionsPath           = "/sessions"
-	maxResponseBytes       = 1 << 20
-	defaultHTTPTimeout     = 15 * time.Second
+	sessionsPath       = "/sessions"
+	maxResponseBytes   = 1 << 20
+	defaultHTTPTimeout = 15 * time.Second
+)
+
+const (
 	sessionTypePay         = "PAY"
 	sessionModePaymentLink = "PAYMENT_LINK"
-	channelQRIS            = "QRIS"
-	channelCards           = "CARDS"
+)
+
+const (
+	channelQRIS  = "QRIS"
+	channelCards = "CARDS"
+)
+
+const (
 	channelBCAVirtual      = "BCA_VIRTUAL_ACCOUNT"
 	channelBNIVirtual      = "BNI_VIRTUAL_ACCOUNT"
 	channelBRIVirtual      = "BRI_VIRTUAL_ACCOUNT"
@@ -35,11 +44,14 @@ const (
 	channelBSSVirtual      = "BSS_VIRTUAL_ACCOUNT"
 	channelMuamalatVirtual = "MUAMALAT_VIRTUAL_ACCOUNT"
 	channelHANAVirtual     = "HANA_VIRTUAL_ACCOUNT"
-	channelOVO             = "OVO"
-	channelDANA            = "DANA"
-	channelGoPay           = "GOPAY"
-	channelShopeePay       = "SHOPEEPAY"
-	channelLinkAja         = "LINKAJA"
+)
+
+const (
+	channelOVO       = "OVO"
+	channelDANA      = "DANA"
+	channelGoPay     = "GOPAY"
+	channelShopeePay = "SHOPEEPAY"
+	channelLinkAja   = "LINKAJA"
 )
 
 func defaultVAChannels() []string {
