@@ -23,11 +23,15 @@ func TestProviderSpecificMockAdapters(t *testing.T) {
 		prefix   string
 	}{
 		{
-			name:     "xendit",
-			provider: xendit.New("x-token"),
-			header:   "X-Xendit-Callback-Token",
-			token:    "x-token",
-			prefix:   "xnd-",
+			name: "xendit",
+			provider: xendit.New(
+				xendit.Config{
+					CallbackToken: "x-token",
+				},
+			),
+			header: "X-Xendit-Callback-Token",
+			token:  "x-token",
+			prefix: "xnd-",
 		},
 		{
 			name:     "midtrans",

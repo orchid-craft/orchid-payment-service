@@ -57,10 +57,27 @@ func NewDefaultPaymentDependencies() (*PaymentDependencies, error) {
 	cfg := config.LoadPaymentConfigFromEnv()
 	providers := map[usecase.ProviderName]port.Provider{
 		usecase.ProviderXendit: xendit.New(
-			common.GetEnvWithDefault(
-				"XENDIT_MOCK_WEBHOOK_TOKEN",
-				"xendit-local-token",
-			),
+			xendit.Config{
+				SecretKey: common.GetEnvWithDefault(
+					"XENDIT_SECRET_KEY",
+					"",
+				),
+				CallbackToken: common.GetEnvWithDefault(
+					"XENDIT_CALLBACK_TOKEN",
+					common.GetEnvWithDefault(
+						"XENDIT_MOCK_WEBHOOK_TOKEN",
+						"xendit-local-token",
+					),
+				),
+				BaseURL: common.GetEnvWithDefault(
+					"XENDIT_BASE_URL",
+					"https://api.xendit.co",
+				),
+				EWalletChannel: common.GetEnvWithDefault(
+					"XENDIT_EWALLET_CHANNEL",
+					"OVO",
+				),
+			},
 		),
 		usecase.ProviderMidtrans: midtrans.New(
 			common.GetEnvWithDefault(

@@ -60,6 +60,16 @@ Create menghasilkan status awal `PENDING`. Tidak ada transaksi eksternal. Inquir
 
 DTO vendor jangan diletakkan di domain atau port. Simpan di package adapter.
 
+## Xendit adapter
+
+`pkg/xendit` memiliki struktur siap integrasi:
+
+- `provider.go`: implementasi `port.Provider` dan konfigurasi (`SecretKey`, `CallbackToken`, `BaseURL`, `EWalletChannel`).
+- `dto.go`: kontrak internal `gateway` dan payload webhook.
+- `mock.go`: implementasi `gateway` berbasis mock internal; belum memanggil API Xendit.
+
+Untuk mengganti mock dengan API nyata, buat implementasi `gateway` baru (mis. `client.go`) yang memanggil `BaseURL` dengan `SecretKey`, lalu ubah `New` agar memilih gateway tersebut. Kontrak domain, usecase, dan delivery tidak perlu berubah.
+
 ## Replace mock with real integration
 
 Di setiap package provider implementasikan HTTP client dengan timeout, authentication, DTO resmi, mapping error/status, idempotency, signature verification, inquiry/reconciliation, dan sanitasi log. Jangan mengasumsikan semua PG memiliki semantik QRIS/VA/kartu, expiry, refund, callback, dan idempotency yang sama. Ikuti dokumentasi resmi versi API yang dipakai.

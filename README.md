@@ -2,7 +2,7 @@
 
 Payment service berbasis Go dengan pendekatan **Ports and Adapters (Hexagonal Architecture)** di atas struktur **Orchid Starter**. Repository ini menyediakan adapter mock terpisah untuk Xendit, Midtrans, DOKU, dan mock generik agar alur payment dapat dikembangkan dan diuji tanpa memanggil layanan eksternal.
 
-> **Status: mock/reference implementation.** Package `pkg/xendit`, `pkg/midtrans`, dan `pkg/doku` belum melakukan integrasi API sungguhan. Ketiganya memakai `pkg/mockkit` untuk mensimulasikan perilaku provider.
+> **Status: mock/reference implementation.** Package `pkg/xendit`, `pkg/midtrans`, dan `pkg/doku` belum melakukan integrasi API sungguhan. `pkg/xendit` sudah memiliki struktur adapter dengan gateway internal mock, sedangkan `pkg/midtrans` dan `pkg/doku` memakai `pkg/mockkit`.
 
 ## Daftar isi
 
@@ -90,7 +90,10 @@ Server listen pada `0.0.0.0:8080` secara default. Untuk mengubah host/port, set 
 │   ├── midtrans/provider.go         # Adapter mock Midtrans
 │   ├── mock/provider.go             # Adapter mock generik
 │   ├── mockkit/                     # Mekanisme simulasi bersama
-│   └── xendit/provider.go           # Adapter mock Xendit
+│   └── xendit/                      # Adapter Xendit (gateway mock internal)
+│       ├── dto.go
+│       ├── mock.go
+│       └── provider.go
 ├── scripts/
 ├── security/
 ├── .air.toml
